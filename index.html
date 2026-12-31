@@ -1,0 +1,596 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#152854"><link rel="icon" href="cat-192.png"><link rel="apple-touch-icon" sizes="180x180" href="cat-180.png"><link rel="manifest" href="seasons.webmanifest"><title>星光邮局 · 四季来信 · 扩充版</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#f6f5ff;--muted:#c1cbe5;--ink:#111e3b;--gold:#ffdd9c;--border:#ffffff21;--tint:#26395f}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#233966 0,transparent 73%),#0d1933;color:var(--fg);font:16px/1.55 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.s0{--ac:#92e7d8}.s1{--ac:#d0bdff}.s2{--ac:#ffcf88}.s3{--ac:#addcff}
+#app{max-width:510px;margin:0 auto;padding:16px 18px 28px;transform-origin:center top}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none;border-radius:14px;background:#26395f;border:1px solid var(--border);padding:10px 12px;line-height:1.42;transition:background-color .16s,transform .16s}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:hover:not(:disabled){border-color:var(--ac);filter:brightness(1.08)}}
+h1,p{margin:12px 0}h1{font-size:26px;letter-spacing:1.2px;color:#fff3d8;line-height:1.28}
+small,footer{font-size:13px;line-height:1.55;color:var(--muted)}
+svg{display:block;width:100%;height:auto;overflow:hidden}
+.row,header,.tools,header>div,.brand,.continue,.step{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{margin-bottom:14px;font-size:14px}
+header>div{gap:6px}
+.brand{font-weight:700;letter-spacing:1px;color:#ffecc4}.brand svg{width:29px}
+.mini{background:#ffffff09;border-color:#ffffff18;font-size:14px;border-radius:24px;min-height:40px;padding:8px 12px}
+.gold{color:var(--gold)}.wide .mini{font-size:13px}
+.heroArt,.sky,.destination,.mapintro,.post,.device{border-radius:21px;overflow:hidden}
+.heroArt{box-shadow:0 10px 30px #070d222b}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(4px,-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.invite{font-size:14px;letter-spacing:1px;text-align:center;color:#e3e7ff;margin:14px 0}
+.continue{width:100%;background:#ffe1a4;color:#3a2941;font-size:14px;margin:12px 0;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.destination{text-align:left;padding:0;background:#1d3053;box-shadow:0 8px 16px #090d261f}
+.scene,.post,.sky{position:relative}
+.scene span{position:absolute;top:9px;left:9px;letter-spacing:1px;color:#fff;padding:3px 9px;background:#101e3cc9;border-radius:18px;font-size:13px}
+.caption{padding:10px 12px 13px}
+.caption b{color:var(--ac);font-size:18px;letter-spacing:1.2px}
+.caption small{display:block;margin:2px 0 10px;font-size:12px}
+.track{display:flex;gap:3px}.track i{height:4px;background:#ffffff21;flex:1;border-radius:3px}
+.track i.on{background:var(--ac)}
+footer{text-align:center;font-size:12px;margin:18px auto 0;color:#abbcda}
+.mapintro{display:flex;align-items:center;background:#23365b}
+.mapintro .picture{width:45%}.mapintro>div{flex:1;padding:10px 14px}.mapintro small,.road span,.album b,.row>small:first-child{color:var(--ac)}
+.mapintro h1{margin:4px 0 10px;font-size:22px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.road button{min-height:78px;padding:9px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.road span{font-size:12px;letter-spacing:.5px}
+.road b{font-size:14px;font-weight:600}
+.earned{background:#3c4056;color:#ffdc9a;border:1px dashed #e6b475}
+.primary{width:100%;display:block;border:0;background:var(--ac);color:#132440;font-size:17px;font-weight:750;padding:14px 8px;margin:16px 0 12px;box-shadow:0 4px 0 #07152d59}
+.album{background:#172848;border:1px solid var(--border);border-radius:18px;margin:10px auto;padding:12px}
+.album>div+div{margin-top:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.album button{min-height:39px;font-size:14px;border-radius:10px;padding:4px}
+.ask{font-size:17px;line-height:1.65}
+.device,.atoms{background:#0f2042;border:1px solid var(--border);max-height:182px}
+.control{margin:16px 0}.control>span{color:var(--ac);font-size:15px}
+.step{gap:4px}.step b{width:38px;text-align:center;font-size:21px;font-variant-numeric:tabular-nums}
+.round{padding:0;border-radius:50%;height:44px;width:44px;font-size:23px;background:#38517f}
+.formula{color:var(--ac);text-align:center;font-size:clamp(17px,5.1vw,23px);font-weight:700;margin:16px auto}
+.atoms{border-radius:16px;padding:9px}
+.atomrow{display:grid;align-items:center;grid-template-columns:28px 1fr 28px 1fr 28px;gap:5px;color:var(--atom);text-align:center;margin:7px auto}
+.atomrow i{height:10px;background:var(--atom);border-radius:9px}
+.atomrow i:first-of-type{justify-self:end}
+.mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px auto}
+.mix>div{text-align:center;background:#1e3154;border-radius:14px;padding:7px 0 10px}
+.mix small{font-size:15px;color:var(--ac)}.mix .step{margin-top:6px;justify-content:center}
+.notice{padding:11px 14px;background:#fff0cb12;color:#ffe2ad;border-radius:14px;font-size:15px;margin:12px 0;line-height:1.65}
+.tools{margin-top:14px}.tools .mini{flex:1;min-height:44px;padding:7px 2px}
+article,.timeline{padding:16px 18px;border-radius:16px;margin:14px 0;background:#fff3d9;color:#382e42;line-height:1.55}
+article,.en{font-family:Georgia,"Times New Roman",serif;font-size:19px}
+article strong{display:block;font-size:15px;font-style:italic;color:#9f5038;margin-bottom:6px}
+.timeline{font-size:14px;padding:11px 14px}.timeline b{color:#803f39;margin-right:5px}
+.timeline>div{padding:5px 0}.timeline>div+div{border-top:1px dashed #9b725149}
+.choices,.tray,.pool{margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.choices button,.tray button,.pool button{text-align:left;min-height:45px}
+.choices button{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.choices i{color:var(--ac);font-weight:bold;font-style:normal}.choices em{margin-left:auto}
+.tried{border-style:dashed;color:#d3c6c7;background:#39344c}
+.tray{background:#102141;justify-content:center;min-height:74px;border:1px dashed #879ab9;border-radius:16px;padding:10px}
+.tray small{text-align:center;font-family:system-ui,sans-serif}.tray button{color:#152544;background:var(--ac)}
+.en{flex-flow:row wrap;justify-content:flex-start;align-items:center}
+.en button{padding:8px 10px}
+.pool:empty{display:none}
+.post{margin-bottom:14px;max-height:168px;display:flex;align-items:center}.seal{text-align:center;position:absolute;right:16px;bottom:14px;transform:rotate(10deg);border:3px double #9c583f;border-radius:50%;color:#984426;background:#ffefcb;width:73px;height:73px;font-weight:bold;font-size:15px;padding-top:9px}
+.seal:has(svg){background:#172749;color:var(--ac);border-color:var(--ac);font-size:12px;padding-top:4px;animation:stamp .4s ease-out}
+.seal svg{display:inline-block;width:37px;vertical-align:bottom}
+.album .earned{background:#203353;border:0;padding:2px}
+.album .earned svg{width:34px;margin:auto}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-18deg);opacity:.25}80%{transform:scale(.92) rotate(14deg)}}
+.lake{text-align:center;padding-top:8vh}.lake p{color:#ffe6bd;font-size:18px;margin:28px 0}
+.sky{width:100%;background:none;border:none;padding:0;margin:14px auto;display:block}
+.sky svg+svg{position:absolute;inset:0}
+.lake .primary{margin:48px auto 12px}
+@media(max-width:375px){
+#app{padding:12px}.grid{gap:10px}.caption{padding:8px}.caption small{font-size:11px}.road{gap:5px}.road b{font-size:13px}
+.mini{font-size:13px;padding:7px 8px}.brand{font-size:13px;letter-spacing:0}.brand svg{width:22px}
+.mix{gap:6px}.round{width:40px;height:40px}.step b{width:31px}.mapintro h1{font-size:18px}.mapintro>div{padding:8px}.control>span{font-size:14px}.continue{font-size:12px}
+}
+@media(min-width:850px){
+#app{margin:36px auto 0;padding:24px;background:#102041b3;box-shadow:0 28px 100px #05081947;border-radius:32px;border:1px solid var(--border)}
+#app.wide{max-width:1010px;padding:30px}.home{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+.port .heroArt{border-radius:24px}.invite{font-size:16px;margin-top:22px}.grid{gap:16px}
+.wide header{margin-bottom:24px}.wide .mini{font-size:15px}
+}
+body.book{width:420px;height:860px;overflow:hidden;min-height:0}
+.book #app{width:420px;margin:0;padding:14px 18px;background:none;border:0;box-shadow:none}
+
+.sections{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.sections button{flex:1 1 auto;font-size:14px;min-height:41px;border-radius:13px;padding:8px}
+.sections .chosen{background:var(--ac);color:#142641;font-weight:700}
+.road b{font-size:14px;line-height:1.3}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.keys button{font-size:19px}
+.calc{background:#152648;padding:14px;border-radius:19px}
+.calc b{font-size:26px;color:var(--ac)}
+.choices span,.ask{overflow-wrap:anywhere}
+.book .album{margin:7px 0}
+#offline{display:block;color:#a9edda}
+@media(max-width:375px){.road b{font-size:13px}.sections button{font-size:13px}.mapintro small{font-size:12px}}
+</style></head><body><main id="app"><p>请用支持互动的浏览器或 Apple 图书打开这封信。</p></main><script>const extraData=[[["刻度尺读数","纸条左端对准 1.30 cm，右端对准 6.85 cm。长多少厘米？","#5.55","读数保留到同一位","两端刻度之差才是长度，6.85 − 1.30 = 5.55 cm。"],["平均速度","小车前 10 s 行驶 30 m，停 5 s，又用 5 s 走 20 m。全程平均速度是多少 m/s？","#2.5","停留也占用时间","总路程 50 m，经过 20 s，平均速度 50 ÷ 20 = 2.5 m/s。"],["运动与静止","两艘船同向、同速并排航行。以左船为参照，右船怎样运动？","相对静止","向前运动","向后运动","看相对位置","两船相对位置不变。换成岸为参照物，两船都在运动。"],["密度与体积","石块质量 54 g，浸没后量筒水面从 30 mL 升到 50 mL。密度是多少 g/cm³？","#2.7","先求排水体积","石块体积为 20 cm³，密度 ρ = m/V = 54 ÷ 20。"],["重力与质量","质量 0.8 kg 的邮包静止悬挂，取 g = 10 N/kg。重力是多少牛？","#8","质量乘 g","G = mg = 0.8 × 10 = 8 N，方向竖直向下。"],["惯性","行驶的车突然减速，车里的小球相对车厢向前滚。原因是？","小球倾向保持原来的速度","惯性方向突然改变","减速时重力消失","小球原先也在运动","惯性是保持原有运动状态的性质，不能说小球受到惯性力。"],["二力平衡","水平桌上的盒子受 6 N 水平拉力，沿直线匀速滑动。滑动摩擦力有多大？","#6","水平方向合力为零","两个水平力大小相等、方向相反，摩擦力为 6 N。"],["摩擦实验","研究滑动摩擦力与压力的关系，应比较哪两次？","同一木板上改变砝码数","同一压力下换粗糙面","同时换木板和砝码","一次只改变一个条件","保持接触面等条件相同，改变压力。水平匀速拉动时可用拉力读出摩擦力。"],["固体压强","箱底面积 0.2 m²，均匀压在地面上的压力为 80 N。压强多少 Pa？","#400","压力除以面积","p = F/S = 80 ÷ 0.2 = 400 Pa。相同压力下接触面积越大，压强越小。"],["液体压强","两种形状的容器都装水。水面下同一深度的液体压强如何？","相同","底面积大的更大","水更多的更大","比较密度和深度","静止液体的压强 p = ρgh，与容器形状无关。"],["大气与流速","风掠过平屋顶上方，屋内空气近乎静止。按简化流体模型，屋顶受力趋势如何？","向上掀起","向下压紧","内外压力必定相等","流速大的地方压强怎样","屋顶外侧流速较大、压强较小，内外压力差有向上的作用。"],["浮力与沉浮","一块木头漂浮时排开 300 cm³ 水。水密度 1 g/cm³，木头质量是多少克？","#300","漂浮时重力等于浮力","浮力等于排开水的重力，漂浮物质量等于排开水的质量，故为 300 g。"],["声音传播","真空罩内的铃仍在振动，空气逐渐抽走，外面听到的声音如何变化？","逐渐变弱","越来越响","音调一定变高","声音传播需要介质","空气减少，传声减弱。理想真空不能传声，实际装置还可能通过底座传声。"],["音调与响度","拨动同一根弦，振幅相同，振动频率从 200 Hz 变成 400 Hz。哪一项一定升高？","音调","响度","空气中的声速","每秒振动次数","频率决定音调高低，响度还受振幅和距离等影响。"],["光的直线传播","树荫下的圆形光斑往往像太阳，主要对应什么现象？","小孔成像","平面镜成像","光的色散","树叶缝隙相当于小孔","光在同种均匀介质中沿直线传播。较小缝隙能在地面形成太阳的实像。"],["平面镜成像","小猫从距离镜面 3 m 处向镜子靠近 1 m。此时它与像相距几米？","#4","物距等于像距","猫离镜面 2 m，像在镜后 2 m，相隔 4 m。虚像大小不变。"],["光的折射","一束光从空气斜射入水中，折射光相对法线怎样偏折？","更靠近法线","更远离法线","一定沿原方向","看两种介质的交界处","光从空气斜射入水，折射角小于入射角。垂直入射时方向不改变。"],["凸透镜成像","焦距 10 cm 的凸透镜前 25 cm 处放一朵花，光屏上能看到什么？","倒立缩小的实像","倒立放大的实像","正立放大的虚像","比较物距与两倍焦距","物距大于 2f，像距在 f 与 2f 之间。照相机就利用这种规律。"],["眼睛与透镜","简化眼球模型中，远物成像在视网膜前。应配哪种镜片使光线先发散？","凹透镜","凸透镜","平面玻璃","需要把焦点向后移","近视模型用凹透镜使光线先发散，再经眼球会聚到视网膜。"],["熔化曲线","纯冰在标准大气压下持续吸热，冰水共存时温度怎样变化？","保持在 0 ℃","不断上升","不断下降","晶体有熔点","熔化时吸收能量但温度不变。温度不变不代表内能不变。"],["汽化与液化","夏天盛冰水的密闭杯子外壁出现水珠，水来自哪里？","空气中的水蒸气","杯中水穿过杯壁","空气中的氧气","观察水珠出现的位置","空气中的水蒸气遇冷液化并放热。蒸发则从周围吸热。"],["升华与凝华","冷天玻璃上直接形成冰花，水蒸气经历了什么变化？","凝华","升华","凝固","起点是气态","气态直接变固态是凝华，放出热量。固态直接变气态是升华。"],["比热容","0.5 kg 水从 20 ℃ 升至 30 ℃，比热容为 4200 J/(kg·℃)。吸热多少焦？","#21000","只用温度变化量","Q = cmΔt = 4200 × 0.5 × 10 = 21000 J。"],["内能与做功","密闭气筒快速压缩气体，来不及与外界交换热量，气体温度升高。主要原因是？","外界对气体做功","气体从外界吸热","气体质量增加","区分热传递和做功","外界对气体做功，气体内能增加。做功和热传递都能改变内能。"],["功与方向","提着包在水平路面匀速走 6 m，手对包的力竖直向上。这个力做功多少焦？","#0","沿力的方向移动了多远","位移与力垂直，沿力方向的位移为零，提力对包不做功。"],["功率","电机在 15 s 内做功 900 J，平均功率多少瓦？","#60","功率表示做功快慢","P = W/t = 900 ÷ 15 = 60 W。做功多不一定功率大。"],["动滑轮","忽略绳重、摩擦和滑轮重。一只动滑轮由两段竖直绳支承，匀速提升 80 N 的货物，拉力多少牛？","#40","两段绳分担载荷","2F = 80 N。省一半力，绳端需要移动两倍距离。"],["机械效率","斜面上将重 60 N 的货物升高 1 m，沿斜面用 25 N 拉动 3 m。机械效率为百分之几？","#80","有用功与总功的比","有用功 60 J，总功 75 J。效率 60 ÷ 75 × 100% = 80%。"],["机械能守恒","忽略空气阻力，小球从高处自由落下。落地前发生哪种转化？","重力势能转化为动能","动能转化为重力势能","机械能不断减少","高度减小，速度增加","只有重力做功时机械能守恒，减少的重力势能等于增加的动能。"],["能源与效率","光伏板接收 500 J 太阳能，输出 100 J 电能。哪项正确？","效率 20%，其余能量转化为其他形式","效率 80%，其余能量消失","太阳能不可再生","能量不会凭空消失","100 ÷ 500 = 20%。太阳能是可再生能源，部分能量转化为内能等。"],["摩擦起电","摩擦后塑料棒带负电，按电子转移模型，它发生了什么？","得到电子","失去电子","产生新电荷","电子带负电","电荷只是转移，电荷总量守恒。同种电荷相互排斥。"],["串并联识别","一条支路断开后，另一支路的小灯仍正常发光。两灯最可能怎样连接？","并联","串联","都被导线短接","看电流有几条路","并联各支路有独立通路，串联任一处断路都会使整个回路断开。"],["电表连接","测一段电阻两端的电压，电压表应怎样接？","并联在电阻两端","串联在干路","与电流表互换接法","电压是两点之间的量","电压表内阻很大，接在被测元件两端。电流表内阻很小，应串入被测支路。"],["并联电流","6 Ω 和 3 Ω 电阻并联在 6 V 理想电源两端，干路电流多少安？","#3","支路电压相同","两支路电流分别为 1 A、2 A。干路电流等于支路电流之和。"],["电阻影响因素","材料和温度相同，导线长度加倍，横截面积也加倍，电阻怎样变化？","不变","变成四倍","变成一半","长度与面积影响相反","同种均匀导体的电阻与长度成正比，与横截面积成反比，两种影响抵消。"],["变阻器与控制","探究电流与电阻关系，把定值电阻由 5 Ω 换成 10 Ω，电源不变。应让串联变阻器接入电阻怎样变化，才能保持定值电阻两端电压？","增大","减小","不变","保持分压比例","定值电阻增大后分得电压变高。需增大变阻器电阻，使分压比例恢复。"],["电路故障","两盏灯串联，都不亮，电流为零。电源正常，两灯中只有一处断路，甲灯两端电压接近电源电压。故障在哪？","甲灯断路","乙灯断路","甲灯短路","哪里承担了电源电压","断路处两端接近电源电压，完好灯中无电流，两端电压约为零。"],["伏安法","定值电阻两端电压 2.4 V，电流 0.3 A。测得电阻为多少欧？","#8","由欧姆定律变形","R = U/I = 2.4 ÷ 0.3 = 8 Ω。重复测量可减小随机误差。"],["实际功率","阻值恒定的电热丝，电压变为原来的一半，功率变为多少？","原来的四分之一","原来的一半","原来的两倍","把欧姆定律代入 P = UI","P = U²/R。电阻不变，电压减半时，功率变为原来的四分之一。"],["电能与电表","一盏 40 W 的灯工作 5 h，消耗多少千瓦时？","#0.2","先换成千瓦","40 W = 0.04 kW，W = Pt = 0.04 × 5 = 0.2 kW·h。"],["焦耳定律","2 A 的恒定电流通过 5 Ω 电阻 10 s，产生多少焦的热量？","#200","电流要平方","Q = I²Rt = 2² × 5 × 10 = 200 J。"],["家庭电路","家中多个用电器同时工作，为什么总功率越大，干线电流也越大？","供电电压基本不变，I = P总/U","支路电压依次相加","并联后总电阻一定变大","从总功率公式出发","各支路并联，总功率为各支路功率之和。电压一定，总功率越大，干路电流越大。"],["磁场方向","小磁针静止时，N 极所指方向表示什么？","该点磁场方向","该点电流方向","一定指向地理北极","观察小磁针的北极","磁场方向按小磁针静止时 N 极所指方向规定，磁体外部磁感线从 N 极指向 S 极。"],["电流的磁效应","通电螺线管绕法不变，只把电流方向反过来，会出现什么？","南北极对调","磁性必定消失","两端都变成北极","磁场方向和电流方向有关","用安培定则判断，电流反向，磁极对调。电磁铁还可通过电流大小调节磁性强弱。"],["电动机与发电机","风轮带动线圈在磁场中转动，闭合回路出现电流。这利用了什么？","电磁感应","电流的热效应","光的反射","机械能变成电能","磁通量变化产生感应电流。电动机则利用通电导体在磁场中受力，把电能转成机械能。"],["信息传递","探测器从月球向地球发回数据，哪种信号能通过其间近似真空的空间？","无线电波","超声波","次声波","想想传播是否需要介质","无线电波属于电磁波，在真空中也能传播。超声波和次声波都是机械波。"],["核能与太阳","太阳持续向外辐射能量，主要来自哪种过程？","核聚变","煤的燃烧","核裂变","轻原子核结合","太阳内部的轻原子核发生聚变并释放能量。现有商业核电站主要利用核裂变。"],["图像与误差","同一电阻测得三组数据，电压依次 1、2、3 V，电流依次 0.20、0.41、0.60 A。哪种处理更合理？","描点并画反映总体趋势的直线","只留中间点","把所有点硬连成折线并断言阻值突变","读整体趋势","电流与电压近似成正比。小偏差可能来自测量误差，可复测核查，不应随意删点。"]],[["空气组成","按体积算，干燥空气中哪种气体约占五分之四？","氮气","氧气","二氧化碳","区分含量与作用","氮气约占 78%，氧气约占 21%。空气是混合物。"],["氧气的性质","档案写着“本身通常不燃烧，却能支持许多物质燃烧”。对应哪种气体？","氧气","氮气","氢气","区分助燃和可燃","氧气有助燃性，氢气具有可燃性，不能把两种性质混为一谈。"],["碳的氧化物","虚拟样品中只有 CO₂ 和 O₂ 两种可能。通入澄清石灰水后变浑浊，说明是哪种？","CO₂","O₂","两者一定同时存在","看有没有生成沉淀","少量 CO₂ 与石灰水反应生成难溶的碳酸钙。结论要结合限定的候选范围。"],["水的组成","理想条件下水电解，收集到 18 mL 氢气，同温同压下氧气体积多少 mL？","#9","氢气与氧气体积比为 2∶1","2H₂O → 2H₂ + O₂。氢氧气体积比为 2∶1，质量比则为 1∶8。"],["水的净化","水中只有少量泥沙和溶解的食盐。过滤后滤液里还有什么？","水和溶解的食盐","只有水","只有泥沙","滤纸能拦截哪一类颗粒","过滤除去不溶性固体，不能除去溶解的盐。蒸馏能从这种混合物中分离水。"],["硬水与软水","等量水样加入等量肥皂水并振荡，甲泡沫少、浮渣多。甲更可能含有较多什么？","钙、镁离子","氧分子","细沙颗粒","硬度与哪些离子有关","硬水含较多可溶性钙、镁化合物，常使肥皂水起泡较少。"],["微粒运动","密闭容器中的两种气体逐渐混合均匀，主要说明什么？","微粒在不断运动","微粒必定变大","微粒不再有间隔","扩散无需搅拌","构成物质的微粒持续做无规则运动，扩散不意味着发生了化学变化。"],["分子与原子","在水分子分解的微观模型中，什么保持不变？","氢、氧原子的种类和数目","水分子个数","分子种类","化学变化的本质","化学反应中原子重新组合，分子种类可改变，原子种类和数目不变。"],["原子结构","中性原子有 11 个质子、12 个中子。核外有几个电子？","#11","中子不带电","原子呈电中性，核外电子数等于质子数。质子数决定元素种类。"],["离子与电荷","镁原子失去两个电子，形成哪种粒子？","Mg²⁺","Mg²⁻","Mg₂","失去的是负电荷","离子右上角标电荷，失去两个电子后带两个单位正电荷，原子核没有改变。"],["元素周期表","两个原子质子数都为 6，中子数不同。如何归类？","同一种元素","不同元素","必为同一种分子","原子序数由什么决定","质子数相同就是同种元素。两个原子都属于碳元素，质量可不同。"],["单质与化合物","哪项是纯净的单质？","纯氧气","纯水","空气","看有几种物质、几种元素","纯氧气只含氧元素。水含氢、氧两种元素，空气含多种物质。"],["化学符号","2H₂O 中一共表示几个氢原子？","#4","前面的系数乘下标","每个水分子有两个氢原子，两个水分子共四个氢原子、两个氧原子。"],["化合价","Fe₂O₃ 中氧为 −2 价，铁为几价？","+3","+2","−3","化合物各元素正负化合价代数和为零","设铁为 x 价，2x + 3 × (−2) = 0，所以 x = +3。"],["相对分子质量","已知 H 为 1、O 为 16、S 为 32，H₂SO₄ 的相对分子质量是多少？","#98","每种相对原子质量乘下标","2 × 1 + 32 + 4 × 16 = 98。相对分子质量没有克这样的质量单位。"],["元素质量比","CO₂ 中碳、氧的质量比为多少？C 为 12，O 为 16。","3∶8","1∶2","3∶4","氧原子有两个","12∶(16 × 2) = 3∶8。原子个数比才是 1∶2。"],["氧化物分类","下列纯净物中，哪一种属于氧化物？","CaO","NaOH","O₂","只能有两种元素，其中一种是氧","CaO 是由钙、氧组成的化合物。NaOH 含三种元素，O₂ 是单质。"],["有机物判断","下列含碳物质中，通常归为有机物的是？","甲烷 CH₄","二氧化碳 CO₂","碳酸钙 CaCO₃","有些含碳物质按无机物处理","甲烷是简单有机物。碳的氧化物、碳酸及碳酸盐等通常归入无机物。"],["溶液组成","向水中加入少量蔗糖，搅拌至完全溶解。蔗糖是什么？","溶质","溶剂","悬浮物","看哪一种被溶解","被溶解的蔗糖是溶质，水是溶剂。溶液各部分组成均匀。"],["饱和与浓度","相同温度下，甲盐和乙盐分别形成饱和溶液。能直接断定质量分数相同吗？","不能，两种盐的溶解度可能不同","能，因为都饱和","能，因为温度相同","饱和是对特定溶质而言","饱和溶液的浓度与该物质在此温度下的溶解度有关。"],["降温结晶","某盐在 100 g 水中的溶解度从 50 g 降到 20 g。原有 150 g 热饱和溶液，不蒸发水，析出多少克无水晶体？","#30","原溶液有 100 g 水","原有 50 g 盐，降温后最多留 20 g，析出 30 g。"],["稀释计算","100 g 溶质质量分数为 12% 的盐水，加入 50 g 水。新溶液质量分数是百分之几？","#8","加水时盐质量不变","盐仍是 12 g，溶液变成 150 g，12 ÷ 150 × 100% = 8%。"],["蒸发浓缩","200 g 的 5% 盐水蒸去 100 g 水，没有析晶。剩余溶液质量分数是百分之几？","#10","只减少溶剂","盐有 10 g，溶液剩 100 g，所以质量分数为 10%。"],["溶解与热量","某固体溶于水，隔热杯中温度从 22 ℃ 降到 17 ℃。该溶解过程总体怎样？","吸热","放热","没有能量变化","系统从周围获取能量","排除其他影响后，温度下降表明该溶解过程总体吸热。"],["酸碱指示剂","紫色石蕊溶液加入某水样后变红，说明水样呈什么性？","酸性","碱性","中性","回想石蕊在酸中的颜色","紫色石蕊遇酸变红、遇碱变蓝。颜色不能直接给出精确 pH。"],["酸碱盐分类","哪一种属于盐？","Na₂CO₃","H₂SO₄","Ca(OH)₂","看化学组成，不只看水溶液酸碱性","碳酸钠由钠离子和碳酸根离子构成，是盐，水溶液能显碱性。"],["中和反应","稀盐酸与氢氧化钠溶液恰好完全反应，生成什么？","氯化钠和水","氢气和水","二氧化碳和水","酸中的氢离子与氢氧根结合","HCl + NaOH → NaCl + H₂O。中和反应通常放热。"],["pH 曲线","25 ℃ 下，向稀盐酸逐滴加入氢氧化钠溶液直到过量，pH 怎样变化？","从小于 7 升至大于 7","始终等于 7","从大于 7 降至小于 7","比较开始、恰好反应、过量","先酸性，恰好反应时为中性，碱过量后显碱性。"],["复分解条件","混合下列两种稀溶液，哪组能生成沉淀？","氯化钙和碳酸钠","氯化钠和硝酸钾","硝酸钠和氯化钾","找难溶的生成物","钙离子和碳酸根结合生成碳酸钙沉淀。另两组混合没有这样的反应。"],["物质鉴别","两份无色溶液分别为碳酸钠和氯化钠。虚拟检测加入足量稀盐酸，有气泡的是哪份？","碳酸钠","氯化钠","两者都产生气泡","碳酸盐与酸反应","碳酸钠与盐酸反应产生二氧化碳，氯化钠与盐酸混合没有这种现象。"],["金属活动性","铁片置于硫酸铜溶液的模型中，表面析出红色固体，主要说明什么？","铁比铜活泼","铜比铁活泼","铁和铜是同种元素","哪种金属置换了另一种","Fe + CuSO₄ → FeSO₄ + Cu。红色固体是铜，这属于置换反应。"],["合金与材料","黄铜由铜和锌组成。它属于哪类材料？","金属材料","合成高分子材料","无机非金属材料","合金仍具有金属特性","合金属于金属材料，很多合金的硬度比组成它们的纯金属大。"],["铁锈与对照","甲有水和空气，乙有干燥空气，丙有除氧水且隔绝空气。比较哪两组能考查水对铁锈蚀的影响？","甲和乙","甲和丙","乙和丙","其他主要条件要相同","甲乙都有氧气，水分条件不同。甲丙适合比较氧气的影响。"],["反应类型","在模型 CaCO₃ → CaO + CO₂ 中，按反应物与生成物的种类数分类，属于哪一类？","分解反应","化合反应","置换反应","一种物质变成多种","一种反应物生成两种或以上物质是分解反应。模型省略了反应条件。"],["催化剂","同温下添加物质 X 后反应变快，判断 X 为催化剂还应核对什么？","反应前后质量和化学性质不变","反应后颜色一定改变","反应后完全消失","看反应结束后 X 的状态","催化剂能改变化学反应速率，其质量和化学性质在反应前后不变。"],["燃烧条件","虚拟燃烧模型中，其他条件不变，移去氧气后蜡烛熄灭。单凭这一对记录能支持什么？","蜡烛持续燃烧需要氧气","所有反应都需要氧气","温度一定已降到室温","结论不要超过证据","这一对照只改变氧气条件，不能单独证明温度或其他物质的作用。"],["守恒与称量","敞口容器中反应后总称量值少了 2 g，只有气体逸出，没有其他物质进出。逸出气体多少克？","#2","把跑掉的气体也算入系统","质量守恒适用于全部参加反应的物质和全部生成物。少称到的 2 g 就是逸出气体。"],["方程式计算","模型 CaCO₃ → CaO + CO₂ 中，相对式量分别为 100、56、44。25 g 纯 CaCO₃ 完全反应生成几克 CO₂？","#11","质量比是 100∶44","25 × 44 ÷ 100 = 11 g。先确认系数，再用质量比计算。"],["纯度计算","某石灰石样品 50 g，其中 CaCO₃ 占 80%。完全反应时每 100 g CaCO₃ 产生 44 g CO₂，杂质不反应。生成几克 CO₂？","#17.6","先扣除杂质","纯碳酸钙质量 40 g，二氧化碳质量 40 × 44 ÷ 100 = 17.6 g。"],["反应限量","模型中 A 与 B 按质量比 2∶3 恰好反应，只生成 C。现有 A 6 g、B 6 g，充分反应生成多少克 C？","#10","看哪种先用完","6 g B 只需要 4 g A，剩 2 g A。生成 C 的质量为 4 + 6 = 10 g。"],["曲线平台","向定量稀盐酸中不断加入碳酸钙，气体总量先增加后稳定。继续加碳酸钙也没有气泡，最合理的解释是？","稀盐酸已耗尽","质量守恒失效","生成的气体全部变成固体","反应需要双方都存在","平台表示没有更多气体生成。继续补加碳酸钙无效，说明另一种反应物已用完。"],["量筒读数","量筒中的水面略凹。正确的读数视线在哪里？","与凹液面最低处水平","从上向下看","对准液面最高处","让视线与刻度平齐","读水的体积要平视凹液面最低点。俯视读数偏大，仰视偏小。"],["分离方法","干燥食盐里混有少量不溶于水的沙，怎样回收食盐？","溶解、过滤、蒸发结晶","直接过滤干粉","加水后只保留滤渣","追踪盐走到了哪里","盐溶在水里经过滤纸，沙留在滤纸上。回收盐需要处理滤液。"],["证据与结论","白色固体加水后消失，能否仅凭“看不见了”判定发生了化学反应？","不能，也可能只是溶解","能，固体消失就是新物质形成","能，所有溶解都是化学反应","要证实新物质的存在","需要检测产物或补充其他证据，不能把现象和结论混为一谈。"],["材料辨认","以下哪一组都属于合成有机高分子材料？","塑料和合成橡胶","羊毛和棉花","陶瓷和玻璃","分清天然与合成","塑料、合成纤维和合成橡胶是常见合成材料。棉花和羊毛是天然纤维。"],["化肥分类","袋中只含 KNO₃。按氮、磷、钾三种主要营养元素分类，属于哪类肥料？","复合肥","单一氮肥","单一磷肥","找化学式里的 N、P、K","硝酸钾同时含有氮和钾两种营养元素，属于复合肥。"],["碳循环","在自然界中，哪一过程能直接从空气中吸收二氧化碳并合成有机物？","绿色植物光合作用","化石燃料燃烧","生物有氧呼吸","追踪碳原子的去向","光合作用固定二氧化碳，燃烧和有氧呼吸通常将碳以二氧化碳形式释放。"],["环境与酸雨","某地降雨的 pH 为 4.5。哪种排放物是形成酸雨的主要原因之一？","二氧化硫","氧气","氮气","关注含硫燃料燃烧的产物","二氧化硫和氮氧化物可在大气中转化形成酸性物质。普通雨水因溶解二氧化碳也可呈弱酸性。"]],[["史前文明","浙江余姚一处遗址发现稻谷遗存、骨耜和干栏式房屋。最符合哪个遗址？","河姆渡","半坡","北京人遗址","看水稻和长江下游","河姆渡居民种植水稻。半坡居民生活在黄河流域，以种植粟等为代表。"],["早期国家","良渚古城的大型水利系统和等级不同的墓葬，共同支持什么推断？","社会已有较复杂的组织和分工","当地已有蒸汽动力","所有居民身份完全相同","工程组织与墓葬差异","大型工程需要协作，墓葬差异反映社会分化。良渚是中华文明起源研究的重要实证。"],["夏商西周","商代王室占卜记录多刻在龟甲和兽骨上，这类文字叫什么？","甲骨文","小篆","楷书","留意书写载体","商代甲骨文可帮助研究当时的政治、农业与生活。青铜器上铸刻的文字常称金文。"],["分封制度","周天子授予宗亲、功臣土地和人口，诸侯承担守土、朝觐等义务。这是哪种制度？","分封制","科举制","行省制","谁来治理封地","西周借分封巩固统治。秦代郡县主要官员则由中央任免。"],["春秋战国","铁制农具和牛耕推广，最直接促进了什么？","农业生产力提高","海上贸易取代农业","文字立即统一","工具首先改变哪种劳动","工具和耕作技术进步有利于开垦土地、提高生产效率，推动社会变化。"],["百家争鸣","一张思想卡提倡仁、以德治国、因材施教。对应哪位思想家？","孔子","韩非","墨子","分辨儒、法、墨","孔子是儒家学派创始人。韩非重法治，墨子主张兼爱、非攻。"],["秦汉制度","秦统一后，地方主要官员由中央任免，不能世袭。与之对应的是？","郡县制","世袭分封","八股取士","比较地方权力来源","秦在全国推行郡县制，加强中央对地方的管理。"],["汉武帝","允许诸侯王把封地分给更多子弟，使诸侯国越分越小。这是哪项措施？","推恩令","均田制","一条鞭法","分小封地可削弱谁","汉武帝颁布推恩令，削弱诸侯王势力，巩固大一统。"],["三国两晋","西晋末年以来北方人口大量南迁，为江南开发带来了什么？","劳动力和生产技术","现代工业设备","欧洲殖民资本","人口迁移携带了什么","北方移民与当地居民共同开发江南，自然条件、相对安定等因素也很重要。"],["民族交融","北魏孝文帝迁都洛阳，推行使用汉语、改汉姓等措施，主要影响是什么？","促进民族交融","结束全部南北对峙","废除农业生产","着眼于不同群体间的交流","改革促进北方各族的交流与交融，不能由此推断当时已经完成全国统一。"],["隋唐科举","选官时更重视考试成绩，降低对门第的依赖。哪一制度符合？","科举制","分封制","世袭制","从出身转向考试","科举制在隋朝确立、唐朝发展，扩大了官员选拔范围，但不等于人人都有同等机会。"],["唐代交流","玄奘西行和鉴真东渡可以共同说明什么？","唐代中外文化交流活跃","两人都到过日本","两人都沿同一条海路出发","比较两件事的共同意义","玄奘前往天竺求法，鉴真东渡日本。方向不同，都促进文化交流。"],["辽宋夏金","宋辽澶渊之盟后较长时期内边境相对安定，互市发展。这说明什么？","政权间既有冲突也有交流","战争从此永远消失","当时已由元朝统一","避免使用绝对化表述","多政权并立时期存在战争、议和与贸易等多种互动。"],["经济重心","南宋时南方粮食生产、手工业和赋税地位突出，反映哪一历史趋势已经完成？","经济重心南移","政治中心移到欧洲","农业经济全面消失","比较南北经济地位","自唐朝中期开始的经济重心南移，到南宋时完成。经济中心和政治中心未必相同。"],["宋元科技","书坊把可重复利用的单字按需要排列印书，对应哪项技术？","毕昇的活字印刷术","蔡伦改进造纸术","雕版整页刻印","单字能否拆开重排","北宋毕昇发明泥活字印刷术。雕版则通常需要整版雕刻。"],["元代疆域","地方文书出现“江浙行中书省”。哪一制度对后世省级行政区影响深远？","行省制度","三省六部制","郡国并行制","看地方机构的简称","元朝实行行省制度，行中书省简称行省，便利对广大地区的治理。"],["明清政治","明初废丞相，清代设军机处。两件事体现的共同趋势是什么？","君主专制强化","皇权逐步交给议会","地方完全独立","权力最终集中到谁手中","废丞相和设军机处发生于不同朝代，都进一步集中皇权。"],["统一多民族国家","清朝设置驻藏大臣、伊犁将军的共同目的是什么？","加强对边疆地区的治理","开辟大西洋航路","创立科举制","观察机构所在地区","驻藏大臣和伊犁将军分别与西藏、新疆地区治理有关，有利于维护统一。"],["近代开端","割香港岛、开放五处通商口岸、协定关税。这是哪份条约的内容？","《南京条约》","《马关条约》","《辛丑条约》","找第一次鸦片战争后的条约","1842年《南京条约》签订，中国开始沦为半殖民地半封建社会。"],["第二次鸦片战争","1860 年，哪两国联军劫掠并焚毁圆明园？","英国和法国","英国和美国","日本和俄国","注意区别于八国联军侵华战争","英法联军在第二次鸦片战争中侵入北京，圆明园遭到严重破坏。"],["太平天国","金田起义、定都天京、《天朝田亩制度》应归入哪个主题？","太平天国运动","义和团运动","戊戌变法","天京是今天的南京","洪秀全领导太平天国运动，其土地方案体现了当时农民对土地的诉求。"],["甲午战争","哪项内容直接体现《马关条约》使外国资本更便于进入中国工业领域？","允许日本在通商口岸开设工厂","废除科举制度","设立经济特区","区分商品销售和资本输出","1895年《马关条约》允许日本在通商口岸开设工厂，便利了资本输出。"],["八国联军","1901 年哪份条约签订后，中国完全陷入半殖民地半封建社会的深渊？","《辛丑条约》","《南京条约》","《北京条约》","关注时间和侵华战争","八国联军侵华战争后签订《辛丑条约》，清政府进一步成为列强统治中国的工具。"],["辛亥革命","怎样评价辛亥革命的直接政治成果最准确？","推翻清朝统治，结束君主专制制度","彻底消除封建思想","完成国家工业化","区分政治制度与社会性质","辛亥革命结束了两千多年的君主专制制度，但没有改变中国半殖民地半封建社会的性质。"],["国共合作","黄埔军校建立、北伐战争开始，主要与哪一阶段有关？","第一次国共合作","第二次国共合作","和平解放北平","目标是反对北洋军阀","第一次国共合作推动国民革命发展。第二次国共合作主要围绕全民族抗战。"],["革命道路","井冈山根据地与哪条革命道路的探索联系最密切？","农村包围城市、武装夺取政权","实业救国","君主立宪","根据地主要位于农村","井冈山革命根据地的创建，是探索符合中国实际的革命道路的重要起点。"],["长征转折","长征途中哪次会议集中解决了当时具有决定意义的军事和组织问题？","遵义会议","中共一大","中共八大","发生在 1935 年的贵州","遵义会议是中国共产党历史上一个生死攸关的转折点。"],["抗战胜利","正面战场与敌后战场相互配合，海外侨胞也积极支援。这组史实最支持哪一观点？","全民族团结抗战","仅一个战场发挥作用","抗战没有国际联系","多个群体的共同参与","不同战场和群体共同参与，体现了以国共合作为主体的抗日民族统一战线的作用。"],["解放战争","辽沈、淮海、平津三大战役的共同作用是什么？","国民党军队主力基本被消灭","标志抗日战争开始","直接签署和平建国协议","区分战略决战与渡江战役","三大战役是战略决战。1949年渡江战役后南京解放。"],["土地改革","1950 年《中华人民共和国土地改革法》实施后，土地所有制主要发生什么变化？","地主土地所有制变为农民土地所有制","直接建立人民公社","立即实行家庭联产承包","区分土地改革和农业合作化","土地改革使广大农民获得土地，后来农业合作化才进一步改变所有制。"],["制度建设","1954 年第一届全国人民代表大会第一次会议通过的重要文件是？","第一部中华人民共和国宪法","《共同纲领》","《临时约法》","注意国家与年代","1954年宪法以国家根本法形式确定了人民代表大会制度。"],["农村改革","安徽小岗村农民把生产责任落实到农户，土地仍归集体。这体现什么制度？","家庭联产承包责任制","土地私有化","农业全行业公私合营","分清所有权和经营方式","家庭联产承包责任制以集体所有为前提，调动了农民生产积极性。"],["祖国统一","香港、澳门分别于 1997 年和 1999 年回归，体现了哪一构想？","一国两制","和平共处五项原则","经济特区制度","留意特别行政区","国家统一是前提，香港、澳门原有的资本主义制度和生活方式保持不变。"],["新中国外交","1971 年联大第 2758 号决议与哪一事件相联系？","恢复中华人民共和国在联合国的一切合法权利","中美正式建交","中国加入世界贸易组织","比较 1971、1979 和 2001 年","1971年恢复合法席位，1979年中美正式建交，2001年中国加入世贸组织。"],["古代文明","尼罗河、象形文字、金字塔共同指向哪个文明？","古埃及","古印度","古巴比伦","看河流与建筑","古埃及发源于尼罗河流域。两河流域与汉谟拉比法典相关，古印度与印度河流域相关。"],["希腊与罗马","雅典公民大会可以决定重大事务，但妇女、外邦人和奴隶无此权利。这说明什么？","公民民主具有局限性","居民享有完全平等的权利","实行世袭君主制","公民不等于全体居民","雅典实行有限范围内的直接民主。研究制度既要看参与方式，也要看参与资格。"],["中古世界","欧洲一份契约约定领主提供保护，农民承担劳役，生产主要满足庄园内部需要。这说明什么？","庄园具有自给自足的特点","出现现代流水线","实行全民选举","关注产品主要去向","西欧庄园是以农业为主的经济和社会组织。同期城市发展又促进了商品交换。"],["文艺复兴","艺术家重视人的情感与现实生活，借鉴古希腊罗马文化。这属于哪一思潮？","人文主义","重商主义","殖民主义","核心是人的价值","文艺复兴从意大利兴起，借古典文化形式表达新的思想，推动思想解放。"],["英国革命","1689 年英国《权利法案》限制王权，逐渐确立什么政体？","君主立宪制","总统共和制","君主专制","保留国王但限制权力","英国议会权力扩大，国王的权力受法律制约。政体变化是逐渐形成的。"],["美法革命","美国《独立宣言》和法国《人权宣言》都强调的理念是什么？","自由与平等","君权神授","维护封建等级","比较文献的共同主张","两份文件都体现自由、平等理念，但颁布背景、政治任务和实际适用范围并不完全相同。"],["工人运动","1848 年哪部文献发表，标志马克思主义诞生？","《共产党宣言》","《资本论》第一卷","《独立宣言》","由马克思、恩格斯共同起草","《共产党宣言》分析资本主义社会，阐述无产阶级的历史使命。"],["近代改革","俄国 1861 年改革和日本明治维新的共同影响是什么？","推动本国资本主义发展","都立即建立共和制","都消除了全部旧制度残余","从经济发展方向比较","俄国废除农奴制，日本推行殖产兴业等政策，两者都保留了部分旧制度残余。"],["一战与革命","1917 年俄国哪场革命建立了世界上第一个社会主义国家？","十月革命","二月革命","法国大革命","区分推翻沙皇与建立新政权","二月革命推翻沙皇专制，十月革命建立苏维埃政权。苏联则成立于1922年。"],["经济大危机","20 世纪 30 年代美国政府兴办公共工程、增加就业。这属于什么政策？","罗斯福新政","马歇尔计划","新经济政策","政府干预经济","罗斯福新政通过加强国家干预应对经济危机，以工代赈是其中一项措施。"],["二战转折","在欧洲战场，哪场战役常被视为第二次世界大战的转折点？","斯大林格勒战役","凡尔登战役","滑铁卢战役","发生在苏德战场","斯大林格勒战役使德军遭受重大失败。凡尔登战役发生在第一次世界大战中。"],["冷战格局","北约和华约先后成立，主要反映了怎样的世界格局？","美苏两极对峙","凡尔赛体系初建","全球实现无军事同盟","两个军事政治集团","1949年北约成立，1955年华约成立，两大集团形成标志着两极格局正式形成。"],["亚非拉独立","1955 年万隆会议和 1960 年“非洲年”共同反映什么趋势？","亚非民族独立与合作发展","工业革命开始","殖民体系不断扩张","许多国家走向独立","万隆会议促进亚非合作。1960年许多非洲国家独立，世界殖民体系日益瓦解。"],["全球化与多极化","一件产品在多国设计、生产、销售。仅凭这条线索，最能说明什么？","经济全球化","世界政治已经完全多极化","各地文化差异已经消失","判断材料属于哪个领域","跨国分工和贸易体现经济全球化。政治多极化趋势需要从力量对比等其他证据判断。"]],[["冠词","I saw ___ owl in the garden. It was my first time seeing one.","an","a","the","首次提到，留意开头的音","owl 以元音音素开头，第一次提到一只未指定的猫头鹰，用 an。"],["可数与不可数","Could you give me ___ about writing a story?","some advice","an advice","many advices","advice 能直接数吗","advice 不可数。一条建议可以说 a piece of advice。"],["物主代词","My notebook is blue. The red one is ___.","hers","her","she","空后没有名词","名词性物主代词 hers 相当于 her notebook。her 作物主限定词时后面要有名词。"],["反身代词","We built the model all by ___, without any help.","ourselves","us","our","谁自己完成的","by oneself 表示独立地，主语是 we，对应 ourselves。"],["序数词","Our classroom is on the ___ floor, one floor above the second.","third","three","thirty","看是楼层次序还是数量","楼层用序数词。第二层再往上一层是 the third floor。"],["时间介词","The art show opens ___ the morning of May 2.","on","at","in","这是具体某一天的上午","具体日期或某一天的早中晚用 on。一般说 in the morning，时刻则用 at。"],["比较级","This road is much ___ than the old one.","safer","safest","more safer","than 是信号词","safe 的比较级是 safer，much 可修饰比较级，不重复加 more。"],["最高级","Of the three routes, this is ___ one.","the shortest","shorter","the most short","在三个对象中挑一个","三者之间选最短的，short 的最高级为 shortest，前面用 the。"],["副词","Lily closed the door ___ so the baby could sleep.","quietly","quiet","quietness","修饰关门这个动作","quietly 是副词，说明怎样关门。quiet 是形容词，quietness 是名词。"],["连词","The sky was cloudy, ___ we could still see the moon.","but","so","or","前后意思出现转折","still 是线索。虽然多云，仍能看到月亮，用 but 表转折。"],["不定代词","I have ___ interesting to show you. Can you guess what it is?","something","nothing","everything is","这里要引出一件有趣的东西","形容词通常放在复合不定代词后，如 something interesting。"],["主谓一致","Each of the postcards ___ a different picture on it.","has","have","having","找真正的主语","each of 后面虽跟复数名词，主语中心仍是 each，谓语用单数形式。"],["一般现在时","Every Friday, my sister ___ the school newspaper.","reads","readed","reading","习惯动作和第三人称","every Friday 表示规律动作。主语 my sister 为第三人称单数。"],["现在进行时","Look! Two birds ___ a nest outside our window.","are building","built","has built","动作正在发生","现在进行时用 be + doing，two birds 是复数，搭配 are。"],["一般过去时","Last night we ___ a bright star above the hill.","saw","see","have seen","有明确的过去时间","see 的过去式是 saw。明确的过去时间 last night 通常与一般过去时连用。"],["过去进行时","At eight last night I ___ a letter when the lights suddenly went out.","was writing","am writing","have written","停电前正在做什么","过去进行时描述当时进行中的动作，一般过去时描述突然发生的事件。"],["一般将来时","Look at those dark clouds. It ___ soon.","is going to rain","rained","was raining","依据眼前迹象预测未来","be going to 可根据当前迹象作预测，soon 表示即将发生。"],["现在完成时","We ___ in this town since 2020, and we still live here.","have lived","lived","are living","从过去持续到现在","since 接起点，主句用 have/has + 过去分词。for 则常接一段时间。"],["被动语态","The old bridge ___ in 1990 by local workers.","was built","built","is building","主语是建造动作的承受者","1990 年对应过去时。一般过去时的被动语态是 was/were + 过去分词。"],["情态动词","The sign says “No photos.” Visitors ___ take pictures here.","mustn’t","needn’t","may","区分禁止和没有必要","mustn’t 表示禁止，needn’t 表示不必，may 可表示许可。"],["非谓语动词","We decided ___ a postcard to our teacher.","to send","sending","sent","回忆 decide 的常见搭配","decide to do 表示决定做某事，enjoy doing 则表示喜欢做某事。"],["宾语从句","Do you know ___? I want to catch the last bus.","when the bus leaves","when does the bus leave","when leaves the bus","问句套在另一个问句里","宾语从句使用陈述语序，疑问词后是主语 the bus，再接谓语 leaves。"],["定语从句","The girl ___ helped us find the station is my classmate.","who","which","where","先行词是人，空处作主语","who 引导定语从句并指代 the girl。which 通常指物，where 引出地点。"],["状语从句","I’ll send you a message as soon as I ___ home tomorrow.","get","will get","got","时间从句里怎样表示将来","主句用将来时，as soon as 引导的时间状语从句用一般现在时表示将来。"],["近义词辨析","May I ___ your umbrella? I’ll give it back after school.","borrow","lend","keep for","谁从谁那里借","borrow 表示借入，lend 表示借出。I borrow it from you 相当于 you lend it to me。"],["短语动词","It’s dark in here. Could you ___ the light?","turn on","turn down","turn off","前面交代了房间很暗","turn on 表示打开设备。turn off 表示关闭，turn down 常指调低或拒绝。"],["词形转换","The garden is full of ___ flowers. 选 beauty 的合适形式。","beautiful","beautifully","beauty","空格后面是名词","beautiful 是形容词，修饰 flowers。beautifully 是副词。"],["构词法","The word “reusable” on a bag means that it can be ___.","used again","used only once","thrown away immediately","拆开 re- 和 -able","re- 有“再次”的意思，-able 有“能够”的意思。reusable 就是可重复使用的。"],["上下文猜词","The trail was narrow. We had to walk one behind another. What does “narrow” mean?","Not wide","Very long","Quite noisy","为什么只能前后走","后一句提供了词义线索，路不够宽，不能并排行走。"],["完形与转折","I tried to fix the clock twice, but it still wouldn’t work. ___, I asked my uncle for help.","Finally","For example","In fact, before I started","事情发生的先后次序","两次尝试失败后才去求助，Finally 表示最后发生的事。"],["完形与照应","A girl was looking for her lost dog. When she heard a familiar ___, she ran toward the gate.","bark","page","colour","联系 dog 和 heard","狗叫声是 bark，既与 dog 呼应，又符合 heard 所要求的声音语境。"],["指代判断","Mia lent Emma a map because Emma had lost hers. What does “hers” refer to?","Emma’s map","Mia’s key","Emma’s bag","找出谁丢了什么","hers 代替 Emma’s map。前文是借地图，因此缺少的物品也是地图。"],["公告阅读","Library hours: Mon–Fri 9–5. Sat 10–4. Closed Sun. When can you visit?","Saturday at 11 a.m.","Friday at 6 p.m.","Sunday at noon","同时检查星期和时间","周六 10 点到 16 点开放，上午 11 点符合要求。周五晚 6 点已闭馆。"],["推断情绪","Noah looked at his name on the team list, jumped up and called his best friend at once. How did he probably feel?","Excited","Bored","Sleepy","关注动作而非寻找情绪词","jumped up 和立刻打电话分享消息，支持兴奋这一推断。"],["中心思想","We saved rainwater for the garden. We fixed a leaking tap. We also took shorter showers. What is the main idea?","Ways to save water","How to plant trees","Why rain is noisy","找三件事共同的目的","几个例子都围绕节约用水。主旨要能涵盖全部内容。"],["写作意图","Bring a book you no longer need. Pick a new one for free! Join us in Room 5 this Friday. Why was this written?","To invite people to a book swap","To sell a classroom","To report a past trip","看祈使句和活动时间","活动地点、时间和 Join us 表明这是一则邀请参加换书活动的通知。"],["听读·时间","The train was due at nine but is running twenty minutes late. What time will it arrive?","9:20","8:40","9:00","late 表示推迟","原定九点，晚二十分钟，到达时间是九点二十分。"],["听读·地点","Please return these books in two weeks. Your library card is in the first book. Where are the speakers?","At a library","At an airport","At a hotel","抓住身份物品和动作","library card、return books 和借期共同指向图书馆。"],["听读·改约","Let’s meet at the gate. Wait, it’s raining. Let’s meet inside the hall instead. Where will they meet?","Inside the hall","At the gate","In the garden","留意最后的改动","instead 引出替代计划。听到第一个地点后还要继续听。"],["听读·原因","I planned to ride my bike, but the chain broke, so I walked to school. Why did the speaker walk?","The bike was broken.","It was snowing.","The bus was late.","but 后有变化，so 后是结果","自行车链条坏了是原因，步行是结果。选项用不同的词表达了相同意思。"],["日常请求","You need help carrying some boxes. Which sentence is a polite request?","Could you help me with these boxes, please?","You carried the boxes yesterday.","I never carry boxes.","礼貌地请别人帮忙","Could you ... please? 用于委婉提出请求。可跟读后换成自己的请求。"],["回应感谢","A visitor says, “Thanks for showing me the way.” What can you say?","You’re welcome.","I’m afraid I can’t.","What a pity!","对方在表达感谢","You’re welcome 是自然的回应，也可以说 My pleasure。"],["礼貌拒绝","A friend invites you to a party, but you have a music lesson. Which reply fits?","Thanks for asking, but I have a lesson then.","Yes, I’ll be there for sure.","How much is the ticket?","表达感谢并说明不能赴约的原因","先感谢，再委婉说明安排。还可以补一句 Maybe next time。"],["建议表达","Your pen friend wants to learn more words. Which sentence gives a practical suggestion?","Why not keep a word notebook?","How many words were there?","I had a blue notebook.","建议通常带有可执行的动作","Why not + 动词原形表示建议。也可以写 You could keep a word notebook。"],["写信开头","你要写信邀请笔友参观温州。哪句开头最能直接说明来意？","I’m writing to invite you to Wenzhou.","I wrote a story last week.","How long was your trip?","先交代写信目的","I’m writing to ... 可以开门见山。接着补上时间、地点和活动。"],["段落衔接","We wanted to watch the sunrise. ___, we got up before five. 选表示结果的衔接语。","As a result","However","For example","前句是原因，后句是行动","As a result 引出结果。However 表转折，For example 引出例子。"],["任务型阅读","志愿者登记表中写着 “Skills: ___”。来信说 I’m free on Friday, and I can draw posters. 该填什么？","Drawing posters","Friday","Volunteer centre","先识别表格需要哪一类信息","Skills 询问技能，Friday 对应时间。将 can draw posters 改写成名词性短语。"],["写作与修改","给交换生写活动通知，要求写清时间、地点和活动。哪一条信息完整？","Join our reading club in Room 3 at 4 p.m. on Friday.","Welcome to our club this Friday!","Let’s meet in Room 3 and have fun!","逐一核对三个信息点","完整的句子同时交代读书活动、3 号教室和周五下午四点。试着把它改写成自己的活动邀请。"]]];
+const colors=['#87e2d6','#c6b3ff','#ffcf88','#a6d6ff'];
+const subjects=['物理','化学','历史','英语'];
+const places=['潮汐灯塔','琉璃工坊','时光驿站','海风信箱'];
+const taglines=['调装置，寻找光路','数原子，解开样品谜题','整理年表，读懂线索','读小信，拼一句回信'];
+const $=id=>document.getElementById(id);
+function put(target,html){
+ const el=typeof target==='string'?$(target):target;
+ if(document.contentType==='text/html')el.innerHTML=html;
+ else{
+ const doc=new DOMParser().parseFromString('<!doctype html><body>'+html,'text/html');
+ el.replaceChildren(...Array.from(doc.body.childNodes,n=>document.importNode(n,true)));
+ }
+}
+const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const pad=n=>String(n).padStart(2,'0');
+const star=(x,y,r,c='#ffeca4')=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0-1Q.1-.12 1 0Q.12.07 0 1Q-.16.14-1 0Q-.1-.08 0-1" fill="${c}"/>`;
+const specks=(w,h,n=26)=>rep(n,i=>`<circle cx="${(i*71+29)%w}" cy="${(i*i*41+8*i+11)%h}" r="${.5+i%5*.23}" fill="#fff3ce" opacity="${.32+.14*(i%5)}"/>`);
+const svg=(w,h,body,alt='',cls='')=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" class="${cls}" ${alt?'role="img" aria-label="'+alt+'"':'aria-hidden="true"'}>${body}</svg>`;
+const cat=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linejoin="round">
+<path d="M21 55Q62 64 51 36" fill="none" stroke="#ffcc8a" stroke-width="11" stroke-linecap="round"/>
+<path d="M-26 60Q-31 44-18 10H20Q31 38 26 60Z" fill="#ffe3bb"/>
+<path d="M-33-31L-12-16Q0-20 12-16L33-31L32 3Q31 23 0 23Q-31 23-32 3Z" fill="#fff1d7" stroke="#393153" stroke-width="2.3"/>
+<path d="M-28-21l12 9-12 5M28-21l-12 9 12 5" fill="#f59784"/>
+<g fill="#33283e"><ellipse cx="-13" cy="1" rx="3" ry="4"/><ellipse cx="13" cy="1" rx="3" ry="4"/><path d="M-4 5h8L0 9Z"/></g>
+<path class="scarf" d="M-15 23Q-47 5-68 24L-55 25L-67 34Q-40 27-18 33Z" fill="#ff765f"/>
+<rect x="-27" y="18" width="54" height="11" rx="5.5" fill="#ff926b"/>
+<path d="M-18 60V47M18 60V47" stroke="#e5b083" stroke-width="2.5"/></g>`;
+const envelope=(x,y,s=1,a=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${a})"><rect x="-22" y="-15" rx="3.5" width="44" height="30" fill="#ffe7bc" stroke="#784868" stroke-width="1.6"/><path d="M-21-12L0 3 21-12" stroke="#ca8d6e" stroke-width="2.1" fill="none"/><circle cy="2" r="4.5" fill="#ef6558"/></g>`;
+const wave=(y,w=390)=>rep(12,i=>`<path d="M${(i*97+11)%(w-38)} ${y+i%6*6}h${13+(i*7)%29}" stroke="#ffefbf" opacity=".34" stroke-width="1.8" stroke-linecap="round"/>`);
+function tower(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+<path d="M-14 0h28L9-59H-9Z" fill="#ffefd8"/><path d="M-10-47l20 6 1 10-22-6ZM-12-23l25 7 1 10-27-7Z" fill="#f26c58"/>
+<path d="M-4 0v-6a4 4 0 0 1 8 0v6" fill="#274163"/><path d="M-13-59h26" stroke="#293250" stroke-width="4"/><rect x="-8" y="-73" width="16" height="13" fill="#ffdf7d" stroke="#464061" stroke-width="2"/><path d="M-12-73H12L0-83Z" fill="#e95d56"/><circle cy="-66" r="5" fill="#fff6c9"/></g>`}
+function pagoda(x,y,s){
+ return `<g transform="translate(${x} ${y}) scale(${s})">${rep(5,i=>`<g transform="translate(0 ${-12*i}) scale(${1-i*.084} 1)"><rect x="-11" y="-13" width="22" height="14" fill="#af5354"/><rect x="-4" y="-10" width="8" height="7" fill="#ffdc84"/><path d="M-20-16Q-12-11 0-24Q12-11 20-16Q12-8 0-10Q-12-8-20-16Z" fill="#293751"/></g>`)}<path d="M0-78V-63" stroke="#323752" stroke-width="2"/></g>`;
+}
+function panorama(relax=false){
+ return svg(420,230,`<defs><linearGradient id="tw" x2="0" y2="1"><stop stop-color="#152854"/><stop offset=".34" stop-color="#514b91"/><stop offset=".64" stop-color="#e88c99"/><stop offset=".74" stop-color="#ffc285"/><stop offset="1" stop-color="#6c68aa"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffe69c" stop-opacity=".46"/><stop offset="1" stop-color="#ffd880" stop-opacity="0"/></radialGradient></defs>
+ <rect width="420" height="230" fill="url(#tw)"/>${specks(420,130,59)}
+ <circle cx="312" cy="69" r="82" fill="url(#halo)"/><path d="M308 35a29 29 0 1 0 32 42a33 33 0 0 1-32-42" fill="#fff4c6"/>
+ ${star(366,55,6)}${star(201,22,4)}${star(250,76,6)}${star(337,111,4)}
+ <path d="M0 140L49 126L62 132L105 116L148 140L203 109L238 127L270 109L307 134L356 108L396 124L420 102V163H0Z" fill="#615b90"/>
+ <path d="M0 131L34 125L70 140L89 136L159 154L186 143L208 150L272 134L305 145L420 119V162H0Z" fill="#414b79"/>
+ <path d="M0 164H420V230H0Z" fill="#58588f"/><path d="M176 165H301L235 199H117Z" fill="#f6aa94" opacity=".5"/>
+ ${wave(166,410)}${wave(201,410)}
+ ${pagoda(69,153,.47)}${pagoda(143,153,.34)}
+ <path d="M0 145Q55 139 91 153L145 149L195 163H0Z" fill="#263958"/>
+ <g fill="#ffe09c">${rep(12,i=>`<rect x="${13+i*12}" y="${153+i%3*2}" width="5" height="3"/>`)}</g>
+ <path d="M0 199Q77 179 143 211T268 200Q320 172 420 177V230H0Z" fill="#162a4f"/>
+ <path d="M200 207l220-32v12l-220 32Z" fill="#a15c5a"/><path d="M200 205l220-32v4l-220 32Z" fill="#fca77d"/>
+ <path d="M217 229v-23M349 226v-40M401 216v-38" stroke="#64455a" stroke-width="10"/>
+ ${cat(311,139,.86)}${envelope(304,176,.64,-8)}
+ <path d="M97 181Q146 133 203 139T269 88" fill="none" stroke="#fff4c9" stroke-width="1.6" stroke-dasharray="3 7"/>
+ <g class="bob">${envelope(230,126,.62,-20)}</g>
+ ${rep(17,i=>star((i*79+12)%420,194+i*19%35,1+i%4))}
+ ${relax?'':`<text x="23" y="38" font-size="12" fill="#ffe7ab" font-weight="700" letter-spacing="3">四 季 来 信</text><text x="21" y="83" font-size="37" font-weight="850" letter-spacing="3" fill="#fff7e4">星光邮局</text><text x="24" y="110" font-size="14" fill="#fff4e1">今天，想去哪儿逛逛？</text>`}`,'瓯江暮色，小猫抱着信坐在月光下','heroArt');
+}
+function art(k,uid='a'){
+ const shapes=[
+ `<path d="M101 36L0 22V55Z" fill="#fff3ad" opacity=".78"/><path d="M0 82Q40 88 76 76T180 82V110H0Z" fill="#529baa"/>${wave(84,180)}
+ <path d="M42 110L69 85L111 79L131 88L149 82L180 100V110Z" fill="#224d65"/>${tower(102,86,.78)}
+ <path d="M36 87L36 61L17 85ZM39 84L39 70L50 84Z" fill="#fff2c8"/><path d="M14 87h42l-8 7H23Z" fill="#ab5051"/>`,
+ `<path d="M0 91L180 69V110H0Z" fill="#4c416f"/><ellipse cx="92" cy="96" rx="69" ry="7" fill="#302e5b"/>
+ <g stroke="#faf0ff" stroke-width="3" stroke-linejoin="round"><path d="M68 22H95V48L119 84Q125 94 113 94H50Q38 94 43 84L68 48Z" fill="#d8dcff" fill-opacity=".28"/>
+ <path d="M61 53L45 84Q42 91 51 91H112Q119 91 115 84L98 58Q70 65 61 53" fill="#7be6cf" stroke="none"/><path d="M64 21H99" stroke-linecap="round"/>
+ <path d="M119 38h17v26a17 17 0 1 1-17 0Z" fill="#ceabec"/></g><path d="M114 76q12-6 27 0a14 14 0 1 1-27 0" fill="#ff959b"/>
+ ${rep(7,i=>`<circle cx="${67+i*21%32}" cy="${84-i*11}" r="${2+(i%3)}" fill="#f2fffa" opacity=".76"/>`)}${star(46,39,9)}`,
+ `<circle fill="#ffe599" cx="111" cy="41" r="25"/><path fill="#b57160" d="M0 58L35 38L86 73L130 51L180 78V98H0Z"/>
+ <path fill="#46625e" d="M0 63L43 57L96 80L158 53L180 61V103H0Z"/>${pagoda(67,79,.86)}${pagoda(151,73,.47)}
+ <path d="M0 85Q64 80 180 85V110H0Z" fill="#57858a"/>${wave(87,178)}
+ <path d="M-10 99Q56 56 127 98" fill="none" stroke="#2d344c" stroke-width="10"/><path d="M-10 94Q56 51 127 93" fill="none" stroke="#ffda9f" stroke-width="3"/>${envelope(123,89,.54,-14)}`,
+ `<circle cx="45" cy="40" r="20" fill="#ffda97"/><path d="M0 65Q30 53 68 79T180 46V110H0Z" fill="#627dae"/><path d="M0 85Q52 64 90 88T180 77V110H0Z" fill="#2e5478"/>
+ <path d="M55 90Q29 49 116 26" stroke="#fff6da" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+ <path d="M116 24L159 11L144 43L135 29Z" fill="#fffade"/><path d="M135 29L159 11L131 36Z" fill="#f2b68e"/>
+ <path d="M83 110V75" stroke="#613b51" stroke-width="10"/><rect x="66" y="46" width="44" height="47" rx="7" fill="#ef6357"/><path d="M62 50V42L87 35L114 42V50Z" fill="#ffac7f"/><path d="M74 60H102" stroke="#542e4c" stroke-width="5"/>
+ ${envelope(91,74,.48,0)}`
+ ];
+ const id=uid+k;return svg(180,110,`<defs><linearGradient id="${id}" x2=".25" y2="1"><stop stop-color="${['#10566e','#413975','#974859','#345396'][k]}"/><stop offset="1" stop-color="${['#64d8cb','#b398e4','#ffc273','#84cced'][k]}"/></linearGradient></defs><rect width="180" height="110" fill="url(#${id})"/>${specks(180,66,17)}${shapes[k]}${star(15,18,4)}${star(166,40,4)}`,places[k],'picture');
+}
+
+const historyMail=[
+['天下一统','公元前356年·商鞅开始变法|公元前221年·秦统一六国|公元前202年·西汉建立','秦朝的木简要从咸阳寄往各地。哪项措施让官员更容易读懂它？','统一度量衡|统一文字|统一货币',1,'公元前，年份数字越大，时间越早。','秦统一后以小篆为通行文字，减少各地书写差异。度量衡解决的是计量问题。'],
+['丝路驼铃','公元前138年·张骞首次出使西域|公元前60年·西域都护设立|公元97年·甘英出使大秦途中抵达海边','长安出土西域风格的器物，沿途又发现汉代丝织品。这组线索最能说明什么？','沿线存在双向交流|只有丝绸可以交易|商队都走海路',0,'两件物品的流动方向相反。先排公元前，再排公元后。','出土地点和物品来源相互印证，能支持沿线交流。仅凭这些材料，还无法还原每一次具体的旅程。'],
+['运河捎信','605年·隋炀帝开始开凿大运河|618年·唐朝建立|754年·鉴真到达日本','信上画着以洛阳为中心，北到涿郡、南到余杭的水路。它对经济最直接的作用是？','推动中日佛学交流|选拔地方官员|加强南北物资运输',2,'隋在唐之前。把粮食和布匹放到船上想一想。','大运河连接多条水系，便利南北运输。鉴真东渡则与中外文化交流有关。'],
+['海港灯影','960年·北宋建立|1127年·南宋建立|1271年·忽必烈改国号为元','南宋商船抵港，官员验货、征收关税。哪个机构负责管理海外贸易？','市舶司|中书省|枢密院',0,'先有北宋，再有南宋。机构名称里藏着船。','市舶司管理海外贸易。商船和港口的记录也是研究宋代海外贸易的重要材料。'],
+['远洋航迹','1405年·郑和首次下西洋|1492年·哥伦布船队抵达美洲|1519年·麦哲伦船队启程环球航行','同学想研究明代远航的航线，哪一件材料最直接？','现代航海小说|《郑和航海图》|当代港口客流表',1,'郑和出发在先。研究航线，可以找标有地名和航向的图。','航海图能提供沿途地名和航向等空间信息。还可与航行记录相互核对。'],
+['变革的脚步','1840年·鸦片战争爆发|19世纪60年代·洋务运动兴起|1898年·戊戌变法|1911年·辛亥革命爆发','“创办近代军事工业”“自强、求富”应贴在哪张卡上？','戊戌变法|辛亥革命|洋务运动',2,'从学习西方技术，走向探索制度变革。','洋务派以自强、求富为目标，兴办近代军事和民用企业，推动中国近代工业发展。'],
+['青春的回声','1915年·《青年杂志》创刊|1919年·五四运动爆发|1921年·中国共产党成立','报纸写着“巴黎和会”“北京学生游行”“上海工人罢工”。它记录的是？','新文化运动兴起|五四运动|辛亥革命',1,'想想哪一次运动由巴黎和会上中国外交的失败引发。','1919年五四运动从北京学生示威发展到更多地区和群体。几个关键词合起来，比单看“青年”更可靠。'],
+['山河来信','1931年·九一八事变|1936年·西安事变|1937年·七七事变|1945年·日本宣布无条件投降','编年册要标注“中国全民族抗战的开始”。标在哪一页？','九一八事变|西安事变|七七事变',2,'分清中国人民抗日战争的起点和全民族抗战的开始。','九一八事变是中国人民抗日战争的起点。七七事变标志着中国全民族抗战的开始。'],
+['旧相册','1949年·开国大典|1953年·第一个五年计划开始实施|1954年·第一届全国人大一次会议召开|1956年·三大改造基本完成','一组老照片里有鞍钢、第一汽车制造厂、武汉长江大桥。对应哪一主题？','第一个五年计划的建设成就|经济特区的设立|家庭联产承包责任制',0,'找找集中建设重工业和交通设施的时期。','“一五”计划期间的这些建设成就，反映我国开始改变工业落后的面貌，向社会主义工业化迈进。'],
+['开放的窗口','1978年·中共十一届三中全会召开|1980年·深圳等四个经济特区设立|1984年·温州等沿海城市开放|2001年·中国加入世界贸易组织','温州在这条时间线上，应贴上哪张标签？','首批经济特区之一|沿海开放城市|内陆边境口岸',1,'先从经济特区起步，再到更多沿海城市。','1984年温州等14个沿海城市开放。沿海开放城市与最早设立的经济特区属于不同层次。'],
+['机器与灯光','18世纪60年代·哈格里夫斯发明珍妮机|18世纪80年代·瓦特改进的蒸汽机投入使用|1879年·爱迪生研制出耐用白炽灯泡|1886年·本茨获得汽车专利','哪一对展品最适合放在“第二次工业革命”展厅？','珍妮机和蒸汽机|蒸汽机和白炽灯|白炽灯和汽油汽车',2,'从棉纺织业到蒸汽动力，再到电力和内燃机。','电力的广泛应用和内燃机的发展是第二次工业革命的重要标志。蒸汽机和珍妮机属于第一次工业革命。'],
+['和平邮戳','1914年·第一次世界大战爆发|1919年·巴黎和会召开|1939年·德国突袭波兰|1945年·联合国正式成立','展柜写着“以维护国际和平及安全为宗旨，安理会负有主要责任”。应放入哪枚邮票？','联合国|世界贸易组织|欧洲联盟',0,'一次大战之后开会，二次大战结束之年成立全球性组织。','联合国安理会在维护国际和平与安全方面负有主要责任。世贸组织主要处理国际贸易问题。']
+].map(([title,raw,q,choices,answer,hint,why])=>({title,events:raw.split('|').map(x=>x.split('·')),q,choices:choices.split('|'),answer,hint,why}));
+const englishMail=[
+['窗边的雨','Mia','It’s raining outside. I left my umbrella at home. Could we share yours?','Mia 想请你做什么？','一起等雨停|共用一把伞|回家找伞',1,'Of course!|My umbrella|is big enough|for both of us.','当然！我的伞够我们两个人用。','share 是共用。enough 修饰形容词时放在后面。'],
+['改期的野餐','Leo','Our picnic was planned for Saturday. The park will be closed that day, so let’s go the day after instead.','野餐改到哪天？','Friday|Saturday|Sunday',2,'See you|in the park|on Sunday|morning!','星期天上午公园见！','the day after 指那天的后一天。具体某天的上午用 on。'],
+['失物招领','Amy','I found a blue notebook under a bench. There’s a little whale on the cover. Is it yours?','哪条信息最能帮你认出这本笔记本？','封面有鲸鱼|书里有张照片|封面有帆船',0,'Yes,|it’s the one|that I lost|yesterday.','是的，就是我昨天弄丢的那本。','cover 在这里是封面。that I lost yesterday 修饰 the one。'],
+['小小邀请','Noah','Our play starts at 7:30. Please arrive a quarter of an hour early so we can find our seats.','Noah 希望你几点到？','7:45|7:15|7:30',1,'I’ll be there|at seven fifteen|so we can|sit together.','我七点十五到，这样就能坐在一起了。','a quarter of an hour 是十五分钟。early 表示提前。'],
+['借来的星星','Ella','I borrowed this book last Friday. The library lets us keep books for two weeks. It’s only been five days.','Ella 现在还能借阅几天？','5 days|14 days|9 days',2,'You can|keep the book|for another|nine days.','这本书你还可以再借九天。','borrow 表示借入的动作。keep 表示保留，可以和一段时间连用。'],
+['海边来信','Ben','I used to be afraid of the sea, but now I go sailing with my aunt every weekend.','现在的 Ben 周末常做什么？','Go sailing.|Stay indoors.|Visit a museum.',0,'It’s great|that you’re|no longer afraid|of the sea.','你不再害怕大海了，真好。','used to do 表示过去常常做某事。but now 后面才是现在的情况。'],
+['风筝计划','Ruby','We’ll fly our kites unless the wind is too strong. If it is, we’ll paint them indoors.','如果风太大，他们打算怎么做？','在户外放风筝|在屋里给风筝上色|买新风筝',1,'If the wind|is too strong,|we’ll paint|the kites indoors.','如果风太大，我们就在室内给风筝上色。','unless 意为“除非”。谈将来时，if 引导的条件从句常用一般现在时。'],
+['一封问路信','Sam','The new gallery is opposite the post office. Walk past the bank and turn left. You’ll see the post office on your right.','转弯后，画廊在哪一侧？','On the right.|Behind the bank.|On the left.',2,'Could you|tell me|how far it is|from the bank|to the gallery?','你能告诉我从银行到画廊有多远吗？','opposite 意为“在对面”。间接问句用陈述语序，how far it is。'],
+['月光音乐会','Zoe','By the time we got to the square, the concert had already started. We missed the first song but heard the rest.','哪件事最先发生？','音乐会开始|他们到达广场|他们听完音乐会',0,'The concert|had already started|when you|got there.','你们到那里的时候，音乐会已经开始了。','had started 是过去完成时，表示在过去某个时刻之前已经发生。'],
+['旧物新用','Finn','Our club turned old maps into envelopes instead of throwing them away. Each envelope shows a different town.','them 指代什么？','Different towns.|Old maps.|Club members.',1,'I love|the envelopes|that were made|from old maps.','我喜欢这些用旧地图做成的信封。','代词要回到上文找对象。信封是被制作出来的，所以用 were made。'],
+['没说完的话','Ivy','My hands were shaking before the speech. Then I saw you smiling in the front row, and the words began to flow.','哪一句最贴近 Ivy 的感受变化？','From excited to bored.|From calm to worried.|From nervous to relaxed.',2,'I’m glad|my smile|helped you|feel more relaxed.','真高兴我的微笑让你放松了一些。','shaking 和 words began to flow 暗示从紧张到放松。help someone do something 表示帮助某人做某事。'],
+['远方的回音','Alex','I almost gave up on my model bridge. It fell apart twice. On my third try, I changed the shape of the supports. It finally stood!','如果给这封信加标题，哪一个最合适？','A New Way Worked|My Trip Across a Bridge|Why I Stopped Trying',0,'What matters|is that|you found|a different way|to solve the problem.','重要的是你找到了另一种解决问题的办法。','almost gave up 是“差点放弃”。末尾的改变和结果是主旨。What matters 作主语，意为“重要的事”。']
+].map(([title,from,msg,q,choices,answer,s,cn,why])=>({title,from,msg,q,choices:choices.split('|'),answer,words:s.split('|'),cn,why,hint:why.split('。')[0]+'。'}));
+
+const physics=[
+['杠杆上的信','lever',4,3,2,1],
+['顺流送信','boat',3,1,20,1],
+['电流刻度','wire',12,0,3,2],
+['镜中星','ray',55,0,0,15],
+['码头吊臂','lever',6,2,3,5],
+['逆流寄件','boat',4,-1,21,3],
+['串联调流','wire',12,2,2,2],
+['从镜面量起','ray',25,1,0,50],
+['短臂起吊','lever',4,2.5,1,4],
+['往返航程','boat',5,1,48,2],
+['额定功率','wire',18,3,2,3],
+['两束光的夹角','ray',35,2,0,60]
+].map(([title,type,a,b,c,start],i)=>{
+ let x={title,type,a,b,c,start,min:1,max:12,step:1};
+ if(type==='lever') Object.assign(x,{unit:'N',knob:'右侧拉力',answer:a*b/c,q:`忽略杆重，左右两力都竖直向下。左边 ${a} N 挂在距支点 ${b} m 处。右边距支点 ${c} m，要用多大的力才能水平平衡？`,hint:'平衡时，两边的力与对应力臂的乘积相等。',why:`左侧力矩为 ${a} × ${b} = ${a*b} N·m。右侧需要 ${a*b} ÷ ${c} = ${a*b/c} N。`});
+ if(type==='boat'){
+ const trip=i===9, v=a+b;
+ Object.assign(x,{unit:'s',knob:trip?'往返时间':'航行时间',answer:trip?c/(a+b)+c/(a-b):c/v,max:trip?25:12,
+ q:`小船在静水中速度为 ${a} m/s，水流速度为 1 m/s。${trip?'两码头相距 48 m，往返一次，不计停靠，共要几秒？':(b>0?'顺流':'逆流')+'航行 '+c+' m，需要几秒？'}`,
+ hint:trip?'顺流和逆流的时间要分别算，再相加。':'相对于岸，顺流速度相加，逆流速度相减。路程 = 速度 × 时间。',
+ why:trip?'顺流 48 ÷ (5 + 1) = 8 s，逆流 48 ÷ (5 − 1) = 12 s。往返共 20 s，不能直接用静水速度计算。':`船相对岸的速度为 ${a} ${b>0?'+':'−'} 1 = ${v} m/s。用时 ${c} ÷ ${v} = ${c/v} s。`});
+ 
+ }
+ if(type==='wire'){
+ const power=i===10;
+ Object.assign(x,{unit:'Ω',knob:'可调电阻 R',min:2,max:15,answer:a/c-b,
+ q:power?'18 V 电源给额定电压 6 V、额定功率 12 W 的灯供电。模型中灯的电阻恒为 3 Ω，串联多大电阻能让它正常发光？':`电源 ${a} V${b?'，有一个 '+b+' Ω 定值电阻与 R 串联':'，只有可调电阻 R 接入电路'}。调节 R，让电流恰好为 ${c} A。`,
+ hint:power?'先用 P = UI 求额定电流，再看串联电阻需要分担多少电压。':'由 I = U ÷ R总 求总电阻。串联电路的总电阻等于各电阻之和。',
+ why:power?'额定电流为 12 ÷ 6 = 2 A。串联电阻分担 18 − 6 = 12 V，所以 R = 12 ÷ 2 = 6 Ω。':`总电阻为 ${a} ÷ ${c} = ${a/c} Ω。${b?'减去定值电阻 '+b+' Ω，得到 R = '+(a/c-b)+' Ω。':'所以 R = '+(a/c)+' Ω。'}`});
+ }
+ if(type==='ray')Object.assign(x,{unit:'°',knob:'入射角',step:5,min:5,max:75,answer:a,
+ q:['目标星在法线右侧，与法线成 55°。调节左侧入射角，让反射光穿过星星。','目标方向与水平镜面的夹角是 65°。把入射角调到多少度，反射光才能照到星星？','从入射点向两边看，入射光线与反射光线之间的夹角要为 70°。入射角应是多少？'][b],
+ hint:'法线垂直于镜面。入射角和反射角都从法线量起，大小相等。',
+ why:['反射角为 55°，入射角也为 55°。','反射角为 90° − 65° = 25°。根据光的反射定律，入射角也为 25°。','法线平分这两条光线的夹角。入射角为 70° ÷ 2 = 35°。'][b]});
+ return x;
+});
+const chem=[
+['水的拼图','H2 O2 H2O',2,'212','先配氧。左边一个氧分子含两个氧原子。','让右边有两个水分子，再用两个氢分子凑齐四个氢原子。'],
+['三瓶色卡','酸碱线索','在 25 ℃ 下，找出呈碱性的那一份水溶液。','pH = 4|pH = 7|pH = 10',2,'在 25 ℃ 下，pH 大于 7 的水溶液呈碱性。','25 ℃ 下，pH 4 呈酸性，pH 7 呈中性，pH 10 呈碱性。'],
+['银色火花','Mg O2 MgO',2,'212','从氧原子开始，再回头数镁。','左边一个氧分子含两个氧原子，右边要有两个 MgO，再补齐左侧的镁。'],
+['雾中留痕','物质变化','哪条记录能直接说明有新物质生成？','水蒸气凝华成霜|铁片表面生成铁锈|玻璃碎成小片',1,'从状态、形状和物质种类三个角度观察。','生锈产生了新物质，属于化学变化。水的状态变化和玻璃破碎都没有产生新物质。'],
+['蓝焰来信','CH4 O2 CO2 H2O',2,'1212','先固定一个甲烷分子，按碳、氢、氧的顺序数。','1 个 C 对应 1 个 CO₂，4 个 H 对应 2 个 H₂O。右侧共 4 个 O，左侧需 2 个 O₂。'],
+['河口样本','物质分类','哪张标签对应混合物？','氮气和氧气组成的样气|仅含氧分子的气体|冰和水组成的纯水样本',0,'判断物质有几种，不能只看有几种状态。','氮气和氧气是两种物质。冰和液态水都是 H₂O，状态不同也可以是同一种纯净物。'],
+['氧的去向','H2O2 H2O O2',1,'221','右边氧气中的氧也要算进去。','2 个过氧化氢分子共含 4 个 H、4 个 O。2 个水分子带走 2 个 O，剩下的组成 1 个氧分子。'],
+['结晶日记','溶解度','同温下，某盐在 100 g 水中最多溶解 36 g。三份澄清溶液中哪份刚好饱和？','50 g 水中溶有 12 g|100 g 水中溶有 30 g|25 g 水中溶有 9 g',2,'把每份的水都换算成 100 g，再比较溶质质量。','三份分别相当于每 100 g 水中溶有 24、30、36 g 盐，只有第三份达到上限。'],
+['铝的外衣','Al O2 Al2O3',2,'432','氧原子数要同时是 2 和 3 的倍数。','取最小公倍数 6，得到左边 3 个 O₂、右边 2 个 Al₂O₃，左边还需要 4 个 Al。'],
+['海盐档案','质量分数','配方档案中，哪份溶液的溶质质量分数为 10%？各份溶质都已全部溶解。','盐 10 g，水 100 g|盐 8 g，水 72 g|盐 5 g，水 55 g',1,'分母是溶液质量，包括水和盐。','第二份的质量分数为 8 ÷ (8 + 72) × 100% = 10%。第一份的分母应为 110 g。'],
+['红色矿石','Fe2O3 CO Fe CO2',2,'1323','先配铁。每个 CO 转化为 CO₂ 时，多带走一个氧原子。','Fe₂O₃ 中两个 Fe 对应 2 个 Fe。3 个氧原子分别转移给 3 个 CO，得到 3 个 CO₂。'],
+['最后一角','守恒推理','在虚拟反应 X + 3O₂ → 2CO₂ + 2H₂O 中，X 的化学式是哪一个？','C₂H₄|C₂H₆|C₂H₄O₂',0,'分别统计右侧的碳、氢、氧，再扣掉左侧已有的氧。','右边有 2 个 C、4 个 H、6 个 O。3O₂ 已提供 6 个 O，因此 X 是 C₂H₄。']
+].map(([title,v,n,r,a,b,c])=>typeof n==='number'?{title,forms:v.split(' '),split:n,nums:Array.from(r,Number),hint:a,why:b}:{title,label:v,q:n,choices:r.split('|'),answer:a,hint:b,why:c});
+
+function device(l,z){
+ const {a,b,c,type}=l;
+ const line=(x,y,X,Y,color='#91e5da',width=3)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+ const label=(x,y,s,co='#fff2d2')=>`<text x="${x}" y="${y}" fill="${co}" font-size="13" text-anchor="middle">${s}</text>`;
+ let p;
+ if(type==='lever'){
+ const L=156-41*b,R=156+41*c,d=Math.max(-6,Math.min(6,(a*b-z*c)*1.8)),y=x=>58+(156-x)*Math.tan(d*Math.PI/180);
+ const weight=(x,m)=>line(x,y(x),x,y(x)+18,'#ffeab3',2)+`<rect x="${x-23}" y="${y(x)+17}" width="46" height="27" rx="6" fill="#514e84"/>`+label(x,y(x)+35,m+' N');
+ p=`<path d="M156 58l-18 52h36Z" fill="#598397"/>`+line(126,111,186,111)+line(17,y(17),295,y(295),'#ffcd89',6)+weight(L,a)+weight(R,z)+label(L,26,b+' m')+label(R,26,c+' m')+`<circle cx="156" cy="58" r="6" fill="#fff2c5"/>`+label(156,24,d>0?'左侧偏低':d<0?'右侧偏低':'水平平衡','#98e9d4');
+ }else if(type==='ray'){
+ const rad=t=>t*Math.PI/180,px=t=>156+94*Math.sin(rad(t)),py=t=>111-94*Math.cos(rad(t));
+ const arrow=(t,rev)=>`<path transform="translate(156 111) rotate(${t}) translate(0 -54) rotate(${rev?180:0})" d="M0-8L-6 5 0 2 6 5Z" fill="#fffddd"/>`;
+ p=`<path d="M156 111V9" stroke="#aecfe7" stroke-dasharray="4 4"/>`+line(23,111,289,111,'#81cae2',5)+line(px(-z),py(-z),156,111,'#ffd489')+line(156,111,px(z),py(z))+arrow(-z,true)+arrow(z,false)+star(px(a),py(a),12)+label(49,17,'入射 '+z+'°')+label(263,17,'反射 '+z+'°','#98e9d4');
+ }else if(type==='boat'){
+ const trip=idx===9, length=trip?48:c,pos=trip?(z<=8?6*z:48-4*(z-8)):z*(a+b);
+ const x=32+Math.max(-.05,Math.min(1.07,pos/length))*241;
+ p=`<path d="M0 77Q70 67 156 77T312 77V128H0" fill="#305686"/>`+wave(86,312)+line(32,45,32,96,'#aaf3ea',2)+line(273,45,273,96,'#ffde95',2)+star(trip?32:273,41,8)+`<g transform="translate(${x} 76) scale(${trip&&z>8?-1:1} 1)"><path d="M-21-6H21L11 5H-11Z" fill="#ef8b61"/><path d="M-2-9L-2-38L-20-9ZM2-9L2-31L15-9Z" fill="#fff4ba"/></g>`+label(156,23,trip?(z<=8?'去程 · ':z>20?'已过起点 · ':'返程 · ')+'距起点 '+Math.abs(pos)+' m':'已行 '+pos+' m  /  目标 '+c+' m')+label(156,114,(b>0?'水流 →':'← 水流')+' 1 m/s');
+ }else{
+ const I=a/(b+z);
+ p=`<path d="M142 98H35V39H277V98H154" stroke="#93e6da" fill="none" stroke-width="3"/>`+line(142,86,142,110,'#ffe1b2',4)+line(154,91,154,105,'#ffe1b2',3)+label(148,124,a+' V')+`<rect x="64" y="27" width="62" height="24" rx="3" fill="#f8d699"/>`+label(95,44,z+' Ω','#372543')+(b===3?`<circle cx="212" cy="39" r="18" fill="#ffe592" fill-opacity="${Math.min(1,I/2)}" stroke="#ffe4bd" stroke-width="3"/>`+line(201,28,223,50,'#765678')+line(201,50,223,28,'#765678'):b?`<rect x="181" y="27" width="62" height="24" rx="3" fill="#c2bbfb"/>`+label(212,44,b+' Ω','#372543'):'')+label(156,76,'I ≈ '+I.toFixed(2)+' A'+(b===3?'　灯电压 ≈ '+(I*b).toFixed(2)+' V':''));
+ }
+ return svg(312,128,specks(312,127,19)+p,'装置示意图，当前'+l.knob+z+l.unit,'device');
+}
+const unitFormula=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d]);
+function counts(l,nums){
+ const all={};
+ l.forms.forEach((f,i)=>f.replace(/([A-Z][a-z]?)(\d*)/g,(_,key,n)=>{if(!all[key])all[key]=[0,0];all[key][+(i>=l.split)]+=nums[i]*(Number(n)||1);return _}));
+ return all;
+}
+function formula(l,nums){
+ return l.forms.map((f,i)=>(i===l.split?' → ':i?' + ':'')+(nums[i]===1?'':nums[i])+unitFormula(f)).join('');
+}
+function stepper(i,val,min,max,name){
+ return `<div class="step">${btn('minus',i,'−','round',val<=min,'减少'+name)}<b>${val}</b>${btn('plus',i,'＋','round',val>=max,'增加'+name)}</div>`;
+}
+function machine(l){
+ return `<p class="ask">${l.q}</p>${device(l,d.n[0])}<div class="row control"><span>${l.knob} / ${l.unit}</span>${stepper(0,d.n[0],l.min,l.max,l.knob)}</div>`;
+}
+function atoms(l){
+ const entries=Object.entries(counts(l,d.n));
+ return `<p>调整系数，让每种原子左右一样多。用最简正整数比即可。</p><div class="formula">${formula(l,d.n)}</div>
+ <div class="atoms">${entries.map(([el,[u,v]],j)=>`<div class="atomrow" style="--atom:${colors[j]}"><span>${u}</span><i style="width:${u/Math.max(6,u,v)*100}%"></i><strong>${el}</strong><i style="width:${v/Math.max(6,u,v)*100}%"></i><span>${v}</span></div>`).join('')}</div>
+ <div class="mix">${l.forms.map((f,i)=>`<div><small>${i<l.split?'左':'右'} · ${unitFormula(f)}</small>${stepper(i,d.n[i],1,6,unitFormula(f))}</div>`).join('')}</div>
+ <small>只看原子守恒，图中省略反应条件和状态标记。</small>`;
+}
+
+const souvenirs=[
+'雾里的第一封信，轻轻落在了杠杆上。|靠岸啦。船头碰到一片春天的叶子。|灯塔眨眨眼。小猫也眨了眨眼。|光和星星碰面了，它们交换了名字。|最后一个邮包上了岸。猫爪盖了章。|逆着水流，也可以慢一点到达。|一串小灯沿着山路亮了起来。|星光拐了个弯，落进你的信封。|小小的一边，也能托起大大的心意。|往返一趟，出发的地方也有新风景。|灯塔今晚有光了。谢谢你来值这班岗。|两束光在水面上，折出一架纸飞机。',
+'一滴水也有自己的拼图。|玻璃柜里，三个小瓶都有了名牌。|把那道银白色的光，压成一张书签。|小猫给生锈的铁门画了一朵红花。|蓝色的焰心，像一颗倒过来的水滴。|一封来自河口的信，带着一点海风。|咕噜。最后一个气泡也找到了位置。|一粒晶体，在窗台上接住夏天的光。|有些保护，薄得几乎看不出来。|海盐档案收好了。小猫去听浪了。|矿石的红，留在了小猫的画纸上。|那块空白拼上了。窗外正好是星空。',
+'驿道尽头，有人读懂了远方的字。|丝路很长，每个驿站都有自己的故事。|小船走过的水路，被画成一条蓝丝带。|港口里，一封信换来另一座城的消息。|航线在地图上绕了一个漂亮的圈。|旧报纸的边角，藏着新想法。|翻过这一页，听见年轻人的声音。|愿每一封家书，都能平安到达。|旧相册里，一座桥连起了两岸。|温州的这一页，夹着一片江心屿的秋叶。|一盏小灯，照亮一个可以夜读的窗台。|愿以后每一枚邮戳，都盖在平安的日子里。',
+'伞下刚好够两个人，也够两双小猫爪。|星期天的约定，小猫已替你记下。|那条小鲸鱼，跟着笔记本回家了。|还有十五分钟，够看看剧场门口的云。|书里的故事，还可以再陪你好几天。|海风翻了一页，帆船就出发了。|风大的日子，正好给风筝添一片彩虹。|画廊在对面。小猫已经看见你的倒影。|错过第一首，也能听见后面的好旋律。|寄出一封信，也寄出一小块地图。|前排的一个微笑，也能被好好记住。|桥搭好了。要不要和小猫过桥去看雪？'
+].map(s=>s.split('|'));
+function mark(k,i){
+ const c=colors[k],symbol=[
+ '<path d="M8 30Q17 25 24 30T40 30M9 36Q17 31 24 36T39 36M13 26L23 10V26ZM27 14L36 26H27Z"/>',
+ '<path d="M18 10H30M20 11V20L11 34Q10 37 15 37H33Q38 37 37 34L28 20V11M17 27Q21 24 24 27T32 27"/><circle cx="24" cy="31" r="1.5"/>',
+ '<path d="M12 34H36M16 33V27M32 33V27M11 26H37L24 18ZM14 17H34L24 10ZM24 11V8M20 22V18M28 22V18"/>',
+ '<rect x="9" y="14" width="30" height="21" rx="3"/><path d="M10 16L24 26 38 16"/>'
+ ][k];
+ return svg(48,48,`<g stroke="${c}" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22" stroke-width="1" stroke-dasharray="2 2.6"/>${symbol}</g>${star(24+20*Math.cos(i*Math.PI/6),24+20*Math.sin(i*Math.PI/6),4.5)}`);
+}
+
+const routes=[
+['灯塔实验','测量与力','声光与热','功与电路','电磁能源'],
+['工坊谜题','物质微粒','化学用语与溶液','性质与反应','定量与探究'],
+['时光年表','先秦至隋唐','宋元至民初','近现代与古文明','世界变迁'],
+['海风回信','词法结构','时态与从句','词汇与阅读','听读与表达']
+];
+const parcelBanks=[physics,chem,historyMail,englishMail];
+const library=parcelBanks.map((base,k)=>{
+ const added=extraData[k].map((parts,i)=>{
+ const [title,q,key,w1,w2]=parts,l={title,q,hint:parts.at(-2),why:parts.at(-1),extra:true};
+ if(key[0]==='#'){l.numeric=key.slice(1)}
+ else{
+ const pool=[key,w1,w2];
+ for(let j=2;j>0;j--){const n=Math.floor(Math.random()*(j+1));[pool[j],pool[n]]=[pool[n],pool[j]]}
+ l.choices=pool;l.answer=pool.indexOf(key);
+ }
+ if(k===3&&i>=36&&i<=39){
+ const end=q.lastIndexOf('. ');
+ l.audio=q.slice(0,end+1);l.q=q.slice(end+2);
+ }
+ return l;
+ });
+ return base.concat(added);
+});
+let route=0,albumRoute=0;
+const getID=(k,j)=>48*Math.floor(j/12)+12*k+j%12;
+const subOf=n=>Math.floor(n/12)%4;
+const indexOfID=n=>12*Math.floor(n/48)+n%12;
+const pageOf=n=>Math.floor(n/48);
+function routeMenu(k){
+ return `<div class="sections">${routes[k].map((r,i)=>btn('route',i,r,route===i?'chosen':'')).join('')}</div>`;
+}
+function shelf(){
+ return `<div class="row"><h1>四季邮戳册</h1><small>${albumRoute+1} / 5</small></div><div class="row">${mini('prevShelf','‹ 上页')}<small>每科 ${pad(albumRoute*12+1)}–${pad(albumRoute*12+12)} 关</small>${mini('nextShelf','下页 ›')}</div>
+ ${rep(4,k=>`<div class="album s${k}"><div class="row"><b>${subjects[k]} · ${routes[k][albumRoute]}</b><small>${count(k)}/60</small></div><div>${rep(12,t=>{
+ const j=albumRoute*12+t,n=getID(k,j);
+ return btn('go',n,stamp(n)?mark(k,t):pad(j+1),stamp(n)?'earned':'',false,library[k][j].title);
+ })}</div></div>`)}
+ <small>${saved.stamps.length===240?'四季的信都已送达。再来时，湖边还有一盏灯。':'轻点任意一格，随时再读一封信。'}</small>`;
+}
+function calc(l){
+ return `<p class="ask">${l.q}</p><div class="calc"><div class="row"><small>填数字，单位已给出</small><b>${d.digits||'＿'}</b></div><div class="keys">${[1,2,3,4,5,6,7,8,9,10,0,11].map(v=>btn('digit',v,v===10?'小数点':v===11?'退格':v)).join('')}</div></div>`;
+}
+function playAudio(l){
+ const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang));
+ if(!voice||!window.SpeechSynthesisUtterance){d.show=true;d.info='这台设备没有可用的本地英语语音，可以直接读原文。';return}
+ const s=new SpeechSynthesisUtterance(l.audio);s.voice=voice;s.lang=voice.lang;s.rate=.87;
+ s.onerror=()=>{if(current()===l&&view==='play'&&!d.reveal&&!rest){d.show=true;render()}};
+ synth.cancel();synth.speak(s);
+}
+function extraPanel(l){
+ const a=l.audio?`<div class="row">${mini('listen','▷ 听一遍')}${mini('script',d.show?'藏起原文':'看原文')}</div>${d.show?`<article lang="en">${l.audio}</article>`:'<small>可先听再选，也可以直接读原文。</small>'}`:'';
+ return a+(l.numeric?calc(l):choices(l));
+}
+
+const banks=library;
+const storageKey='post-season-expanded-1';
+let saved={stamps:[],resume:null},persistent=true;
+try{
+ const v=JSON.parse(localStorage.getItem(storageKey));
+ if(v&&Array.isArray(v.stamps)){
+ saved.stamps=[...new Set(v.stamps.filter(i=>Number.isInteger(i)&&i>=0&&i<240))];
+ if(v.resume&&Number.isInteger(v.resume.id)&&v.resume.id>=0&&v.resume.id<240)saved.resume=v.resume;
+ }
+ localStorage.setItem(storageKey,JSON.stringify(saved));
+}catch{persistent=false}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{persistent=false}}
+let view='home',subject=0,idx=0,d,rest=false,stars=[],note=0;
+const current=()=>banks[subject][idx],id=()=>getID(subject,idx);
+const btn=(a,i,txt,cl='',dis=false,aria='')=>`<button type="button" class="${cl}" data-a="${a}" data-i="${i}" ${dis?'disabled':''} ${aria?'aria-label="'+aria+'"':''}>${txt}</button>`;
+const mini=(a,txt)=>btn(a,0,txt,'mini');
+const stamp=(i)=>saved.stamps.includes(i);
+const count=k=>saved.stamps.filter(x=>subOf(x)===k).length;
+const seasons=['春','夏','秋','冬'];
+function enter(n,restore=false){
+ subject=subOf(n);idx=indexOfID(n);route=pageOf(n);view='play';
+ const l=current();
+ d={digits:'',n:l.forms?l.forms.map(()=>1):[l.start||0],seq:[],part:0,hint:false,reveal:false,success:false,wrong:-1,info:'',open:[],order:[]};
+ if(l.events||l.words){
+ const a=Array.from((l.events||l.words).keys());
+ do{for(let j=a.length-1;j>0;j--){const i=Math.floor(Math.random()*(j+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((x,i)=>x===i));
+ d.order=a;
+ }
+ if(restore&&saved.resume&&saved.resume.id===n){
+ const v=saved.resume.d;
+ if(v&&['n','seq','open','order'].every(k=>Array.isArray(v[k])&&v[k].every(i=>Number.isInteger(i)&&i>=0&&i<=75))&&v.n.length===d.n.length&&v.n.every(n=>l.forms?n>=1&&n<=6:l.type?n>=l.min&&n<=l.max&&(n-l.min)%l.step===0:n===0)&&v.order.length===d.order.length&&v.order.every(j=>j<d.order.length)&&v.seq.every(j=>j<d.order.length)&&new Set(v.order).size===d.order.length)
+ d={...d,digits:typeof v.digits==='string'&&/^[0-9.]{0,9}$/.test(v.digits)?v.digits:'',n:v.n,seq:v.seq,part:+!!v.part,open:v.open,order:v.order,hint:!!v.hint};
+ }
+}
+const totals=()=>`<span class="gold">✦</span> ${saved.stamps.length} 枚邮戳`;
+function topBar(){
+ const back=view==='home'?`<span class="brand">${svg(50,38,envelope(25,19,.9,-10))}小猫邮差</span>`:mini(view==='play'||view==='win'?'map':'home',view==='map'||view==='album'?'‹ 邮局':'‹ '+places[subject]);
+ return `<header>${back}<div>${view==='home'?mini('album',totals()):(view==='album'?totals():view==='map'?mini('album','邮戳册'):mini('home','回首页'))}${mini('rest','☾ 歇一会')}</div></header>`;
+}
+const progress=k=>`<div class="track" aria-label="已收集 ${count(k)} 枚">${rep(12,j=>`<i class="${count(k)>j*5?'on':''}"></i>`)}</div>`;
+function home(){
+ const n=saved.resume?.id,k=subOf(n),j=indexOfID(n);
+ return `<div class="home"><div class="port">${panorama()}${n!=null?btn('continue',n,`<span>接着玩 · ${subjects[k]} ${pad(j+1)}</span><b>${banks[k][j].title}　›</b>`,'continue'):'<p class="invite">每科 60 封信，挑一封喜欢的就好。</p>'}</div>
+ <div class="grid">${rep(4,i=>btn('map',i,`<div class="scene">${art(i)}<span>${subjects[i]}</span></div><div class="caption"><b>${places[i]}</b><small>${taglines[i]}</small>${progress(i)}</div>`,'destination s'+i))}</div></div>
+ <footer>${persistent?'进度只保存在此设备':'这里无法保存进度 · 记下关号，下次可直接选关'}<span id="offline"></span></footer>`;
+}
+const intro=['调节装置，让光和小船找到方向。','一半是配平，一半是推理。轻点样本卡，找出其中的秘密。','把往事按时间排好，再用证据回答一个问题。','先读一封短短的来信，再把回信拼好。'];
+function road(k){
+ return ""+'<div class="road s'+k+'">'+rep(12,t=>{
+ const j=route*12+t,n=getID(k,j);
+ return btn('go',n,'<span>'+(stamp(n)?'✦ ':'')+pad(j+1)+(!route&&t>=9?' · 挑战':'')+'</span><b>'+banks[k][j].title+'</b>',stamp(n)?'earned':'');
+ })+'</div>';
+}
+function mapPage(){
+ const k=subject,a=route*12,open=Array.from({length:12},(_,i)=>i+a).find(j=>!stamp(getID(k,j)));
+ const cont=saved.resume&&subOf(saved.resume.id)===k&&pageOf(saved.resume.id)===route;
+ return '<div class="mapintro">'+art(k)+'<div><small>'+seasons[k]+' · '+subjects[k]+'　'+count(k)+' / 60</small><h1>'+places[k]+'</h1>'+progress(k)+'</div></div>'+routeMenu(k)+'<small>'+(route===0?intro[k]:'第 '+pad(a+1)+'–'+pad(a+12)+' 封 · 点上面的小标签可以换主题')+'</small>'+road(k)+(cont?btn('continue',saved.resume.id,'接着玩 · '+banks[k][indexOfID(saved.resume.id)].title,'primary'):btn('go',getID(k,open??a),open===undefined?'再逛一次':'拆开第 '+pad(open+1)+' 封信','primary'));
+}
+const album=shelf;
+function timeline(l){return `<div class="timeline">${l.events.map(([time,event])=>`<div><b>${time}</b> ${event}</div>`).join('')}</div>`}
+function letter(l){return `<article lang="en"><strong>From ${l.from}　✉</strong>${l.msg}</article>`}
+function choices(l){
+ const lab=subject===1&&!l.extra;
+ return `<p class="ask">${l.q}</p>${lab?`<small>${l.label} · 点卡片查看记录，再选一份。</small>`:''}<div class="choices">${l.choices.map((t,i)=>{
+ const hidden=lab&&!d.open.includes(i);
+ return btn(hidden?'open':'pick',i,`<i>${'ABC'[i]}</i><span>${hidden?'翻看第 '+(i+1)+' 份记录':t}</span>${hidden?'<em>＋</em>':''}`,d.wrong===i?'tried':'');
+ }).join('')}</div>`;
+}
+function ordering(l){
+ const en=!!l.words,items=en?l.words:l.events.map(x=>x[1]);
+ return `<p class="ask">${en?'按中文意思，拼好回信。':'从早到晚，依次点选事件。'}</p>${en?`<p>${l.cn}</p>`:''}
+ <div class="tray ${en?'en':''}">${d.seq.length?d.seq.map((i,j)=>btn('remove',j,(en?'':(j+1)+'　')+items[i])).join(''):`<small>${en?'回信会出现在这里':'时间线从这里开始'} · 可点选撤回</small>`}</div>
+ <div class="pool ${en?'en':''}">${d.order.filter(i=>!d.seq.includes(i)).map(i=>btn('choose',i,items[i])).join('')}</div>
+ <div class="row">${mini('reset','重新排')}${en?mini('read',d.read?'收起来信':'重读来信'):''}<small>${d.seq.length} / ${items.length}</small></div>`;
+}
+function explain(l){
+ if(l.extra)return (l.audio?'<article lang="en">'+l.audio+'</article>':'')+'<p>'+l.q+'</p>'+(l.numeric?'<b>结果为 '+l.numeric+'</b>':'');
+ if(l.events)return timeline(l)+`<p>${l.q}</p>`;
+ if(l.words)return `<article lang="en">${l.words.join(' ')}</article><small>${l.cn}</small>`;
+ if(l.forms)return `<div class="formula">${formula(l,l.nums)}</div>`;
+ return '';
+}
+const solution=l=>explain(l)+`<p>${l.choices?'<b>'+l.choices[l.answer]+'</b>　':''}${l.why}</p>`;
+function puzzle(){
+ const l=current(),seq=!l.extra&&((subject===2&&!d.part)||(subject===3&&d.part)),check=seq||!l.choices;
+ const hint=seq?(subject===3?'开头是 “'+l.words[0]+'”，留意结尾的标点。':'最早的是“'+l.events[0][1]+'”。'+l.hint):l.hint;
+ const body=l.extra?extraPanel(l):subject===0?machine(l):l.forms?atoms(l):seq?(subject===3&&d.read?letter(l):'')+ordering(l):(subject===2?timeline(l):subject===3?letter(l):'')+choices(l);
+ return `<div class="row"><small>${subjects[subject]}　${pad(idx+1)} / 60 ${idx>=9&&!l.extra?' · 挑战':''}</small><small>${l.extra?routes[subject][route]:subject>1?(d.part?'第二步 / 2':'第一步 / 2'):places[subject]}</small></div><h1>${l.title}</h1>${body}
+ <div role="status">${d.info?`<div class="notice">${d.info}</div>`:''}${d.hint?`<div class="notice">✧　${hint}</div>`:''}</div>
+ ${check?btn('check',0,l.numeric?'核对数字':subject===0?'试试这个设置':l.forms?'核对原子':(subject===2?'核对时间线':'寄出回信'),'primary',l.numeric?!d.digits:seq&&d.seq.length!==d.order.length):''}
+ <div class="tools">${mini('hint',d.hint?'收起提示':'看提示')}${mini('reveal','看讲解')}${mini('next','换一封 ›')}</div>`;
+}
+
+function result(win){
+ const l=current();
+ return `<div class="post">${art(subject,'post')}<div class="seal">${win?mark(subject,idx%12):'✧'}<br/>${win?'已送达':'讲解'}</div></div><small>${places[subject]} · ${pad(idx+1)}</small><h1>${l.title}</h1>${solution(l)}
+ ${win?`<div class="notice">${l.extra?['给信封盖上星星，今天的发现寄出去啦。','风从江边来，小猫替你收好了这封信。','一盏灯亮了，窗外又多了一颗星。','这封信有了回音。现在也可以去湖边坐坐。'][(idx+subject)%4]:souvenirs[subject][idx]}</div>`:''}
+ ${win?btn(idx%12===11?'map':'next',0,idx%12===11?'回到选关':'再拆一封　›','primary'):btn('return',0,'回去试一试','primary')}
+ <div class="tools">${mini('map','回到选关')}${mini('rest','湖边歇一会')}${mini(win?'retry':'next',win?'再玩一次':'换一封')}</div>`;
+}
+const quiet=['云在走，水在晃。坐一会儿也很好。','今天的信，可以明天再寄。','听一听，身边最远的声音在哪里？','小猫留了半个长椅给你。','看看窗外，有没有一小块喜欢的颜色？','什么都不做，也可以在这里待一会儿。'];
+function lake(){
+ return `<div class="lake"><small>星光邮局　/　休息站</small><h1>一起坐在湖边</h1><button data-a="sky" data-i="0" aria-label="在天空点一颗星" class="sky">${panorama(true)}${svg(420,230,stars.map(([x,y])=>star(x,y,6)).join(''))}</button><small>轻点夜空，留下一颗星星</small><p>${quiet[note]}</p>${mini('note','再读一句　↻')}${btn('back',0,'回到刚才的地方','primary')}</div>`;
+}
+function render(){
+ if(view==='play'){saved.resume={id:id(),d};persist()}
+ const html=rest?lake():topBar()+(view==='home'?home():view==='map'?mapPage():view==='album'?album():d.reveal||view==='win'?result(view==='win'):puzzle());
+ $('app').className=(view==='home'&&!rest?'wide ':'')+'s'+subject;
+ put('app',html);fit();
+}
+function fit(){
+ if($('offline')&&window.gameOffline)$('offline').textContent='已存到此设备 · 可断网打开';
+ if(!document.body.classList.contains('book'))return;
+ const a=$('app');a.style.transform='none';a.style.transform='scale('+Math.min(1,848/a.offsetHeight)+')';
+}
+function advance(){
+ if(!current().extra&&subject>=2&&!d.part){Object.assign(d,{part:1,seq:[],wrong:-1,hint:false,info:subject===3?'来信读懂了，轮到你回信啦。':'时间线整理好了，再看一条线索。'});return}
+ if(!stamp(id()))saved.stamps.push(id());
+ view='win';saved.resume=null;persist();
+}
+function check(){
+ const l=current();
+ if(l.numeric){if(Number(d.digits)===Number(l.numeric))advance();else d.info=l.hint+"。可以改数字，也可以看讲解。";return}
+ if(subject===0){
+ if(d.n[0]===l.answer)advance();
+ else d.info=['再看看哪边偏低，偏低的一侧力矩更大。','试试让相对岸的速度乘以时间，对照路程。','电流随总电阻增大而减小。','看光点在星星的哪一边，角度是从法线量起的。'][idx%4];
+ }else if(l.forms){
+ const diff=Object.entries(counts(l,d.n)).find(([k,[u,v]])=>u!==v);
+ if(diff){const [el,[u,v]]=diff;d.info=`先看 ${el}，左边有 ${u} 个，右边有 ${v} 个。`}
+ else if(!l.nums.every((n,i)=>n===d.n[i]))d.info='原子已经守恒啦！再看看所有系数还能一起缩小几倍。';
+ else advance();
+ }else{
+ const j=d.seq.findIndex((v,i)=>v!==i);
+ if(j<0&&d.seq.length===d.order.length)advance();
+ else{d.seq=d.seq.slice(0,j);d.info=`再想想第 ${j+1} ${subject===2?'件事':'段'}。${j?'前面已经排好的留着啦。':'可以打开提示找找开头。'}`}
+ }
+}
+if(document.body.classList.contains('book')){
+ let start=null;
+ $('app').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ $('app').addEventListener('touchend',e=>{
+ const el=e.target.closest('[data-a]'),pt=e.changedTouches[0];
+ if(!el||!pt||!start||!e.cancelable||Math.hypot(pt.clientX-start.clientX,pt.clientY-start.clientY)>12)return;
+ start=null;e.preventDefault();
+ if(!el.disabled)el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:pt.clientX,clientY:pt.clientY}));
+ },{passive:false});
+}
+$('app').addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
+ e.preventDefault();
+ const a=el.dataset.a,i=+el.dataset.i,l=current();
+ if(d&&!['rest','note','back','sky'].includes(a))d.info='';
+ switch(a){
+ case 'home':view='home';break;
+ case 'digit':if(i===11)d.digits=d.digits.slice(0,-1);else if(d.digits.length<9){if(i===10&&!d.digits.includes('.'))d.digits=(d.digits||'0')+'.';else if(i<10)d.digits+=i}break;
+ case 'listen':playAudio(l);break;
+ case 'script':d.show=!d.show;break;
+ case 'route':route=i;break;
+ case 'prevShelf':albumRoute=(albumRoute+4)%5;break;
+ case 'nextShelf':albumRoute=(albumRoute+1)%5;break;
+ case 'album':albumRoute=view==='map'?route:0;view='album';break;
+ case 'map':if(view==='home'){subject=i;route=saved.resume&&subOf(saved.resume.id)===i?pageOf(saved.resume.id):0}view='map';break;
+ case 'go':enter(i);break;
+ case 'continue':enter(i,true);break;
+ case 'retry':enter(id());break;
+ case 'next':enter(getID(subject,(idx+1)%60));break;
+ case 'hint':d.hint=!d.hint;break;
+ case 'reveal':d.reveal=true;break;
+ case 'return':d.reveal=false;break;
+ case 'choose':d.seq.push(i);break;
+ case 'remove':d.seq.splice(i,1);break;
+ case 'read':d.read=!d.read;break;
+ case 'reset':d.seq=[];break;
+ case 'open':d.open.push(i);break;
+ case 'pick':
+ if(i===l.answer)advance();
+ else {d.wrong=i;d.info=l.extra?'再想想，'+l.hint+'。':subject===3?'再读一下信里的关键词。'+l.hint:subject===1?'再看看其他记录。'+l.hint:'回到材料里，找找与选项对应的证据。'+l.hint}
+ break;
+ case 'plus':case 'minus':d.n[i]+=(a==='plus'?1:-1)*(l.step||1);break;
+ case 'check':check();break;
+ case 'rest':rest=true;break;
+ case 'back':rest=false;break;
+ case 'note':note=(note+1)%quiet.length;break;
+ case 'sky':{
+ const box=el.getBoundingClientRect();
+ stars.push(e.detail?[420*(e.clientX-box.left)/box.width,230*(e.clientY-box.top)/box.height]:[100+Math.random()*200,10+Math.random()*100]);
+ if(stars.length>36)stars.shift();break}
+ }
+ render();
+ if(!['digit','script','listen','plus','minus','choose','open','remove','reset','note','sky','hint','pick','check'].includes(a)||view==='win')window.scrollTo(0,0);
+ if(!document.body.classList.contains('book')&&['hint','check','pick'].includes(a)&&view==='play'&&!d.reveal){
+ const box=document.querySelector('[role=status]');if(box&&box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'nearest'});
+ }
+});
+render();window.addEventListener('load',fit);
+</script><script>
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(async reg=>{
+ if(reg.scope!==new URL('./',location.href).href)return;
+ const c=await caches.open('seasons-four-240-v1');if(!await c.match('./index.html'))return;
+ window.gameOffline=true;if($('offline'))$('offline').textContent='已存到此设备 · 可断网打开';
+ }).catch(()=>{if($('offline'))$('offline').textContent='离线保存未完成，请联网刷新'});
+}
+</script></body></html>
